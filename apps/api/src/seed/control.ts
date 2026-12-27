@@ -309,6 +309,10 @@ export async function seedControl(ctx: SeedCtx): Promise<void> {
       all.map((i) => ({ id: i.id, qty: Number(i.qty), contractUnitPrice: i.contractUnitPrice, costUnit: i.costLabor == null ? null : { labor: i.costLabor ?? 0, material: i.costMaterial ?? 0, machine: i.costMachine ?? 0 } })),
       markupsOf(project),
     );
+    // Continue after versions created by other seeds (the finance seed creates the baseline versions).
+    const prev = await db.select({ no: estimateVersions.no }).from(estimateVersions).where(eq(estimateVersions.projectId, pid));
+    if (no === 1 && prev.length > 0) return;
+    no = Math.max(no, ...prev.map((x) => x.no + 1));
     await db.insert(estimateVersions).values({
       projectId: pid, no, label, reason, changeRequestId: crId, createdBy: U.lilit, createdAt,
       snapshot: all.map((i) => ({ id: i.id, packageId: i.packageId, code: i.code, name: i.name, unit: i.unit, qty: Number(i.qty), contractUnitPrice: i.contractUnitPrice, costLabor: i.costLabor, costMaterial: i.costMaterial, costMachine: i.costMachine, status: i.status })),
