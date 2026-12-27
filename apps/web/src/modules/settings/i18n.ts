@@ -1,6 +1,113 @@
-/** Strings of the settings module (namespace "settings"). Use: const { t } = useTranslation('settings'). */
+/** Project & organization settings (namespace "settings"). */
 export default {
-  hy: {},
-  ru: {},
-  en: {},
+  hy: {
+    title: 'Նախագծի կարգավորումներ',
+    tabs: { general: 'Ընդհանուր', finance: 'Գործակիցներ և տոկոսներ', structure: 'Շենքեր', parties: 'Կողմեր', members: 'Մասնակիցներ և դերեր' },
+    general: { address: 'Հասցե', region: 'Տարածաշրջան', buildingType: 'Շենքի տեսակ (AI ռիսկերի համար)', statusDate: 'Տվյալների ամսաթիվ', statusDateHint: 'Դատարկ՝ այսօր', primary: 'Դարձնել իմ առաջնային նախագիծը (Dashboard)' },
+    fin: {
+      materialFactor: 'Նյութի գործակից', materialFactorHint: 'Նյութի արժեք = նորմա × գին × գործակից',
+      overheadPct: 'Վերադիր ծախսեր, %', profitPct: 'Շահույթ, %', contingencyPct: 'Չնախատեսված ծախսեր, %', vatPct: 'ԱԱՀ, %',
+      chainHint: 'Ավելանում են հերթով՝ վերադիր → շահույթ → չնախատեսված → ԱԱՀ',
+      paymentDelayDays: 'Վճարման ուշացում, օր', retentionPct: 'Պահում (երաշխիքային), %', advanceRecoveryPct: 'Կանխավճարի մարում, %',
+      varianceThresholdPct: 'Շեղման շեմ, % (պատճառ և գործողություն)', autoWriteOff: 'Աշխատանքն ավարտվելիս նյութը դուրս գրել ավտոմատ՝ ըստ նորմայի',
+      workdays: 'Աշխատանքային օրեր', days: ['Կիր', 'Երկ', 'Երք', 'Չրք', 'Հնգ', 'Ուրբ', 'Շբթ'],
+    },
+    structure: { hint: 'Մեկ շենքով նախագծում շենքի մակարդակը լրացվում է ավտոմատ։ Մի քանի շենք կարող են լինել առանձին նախագծեր մեկ ծրագրի տակ։', add: 'Ավելացնել շենք' },
+    parties: {
+      hint: 'Երբ կողմը նույնպես օգտվում է հարթակից, համաժամեցումը միանում է հրավերով՝ երկու կողմի համաձայնությամբ։ Եթե կապալառուն հարթակից չի օգտվում, նրա տվյալները մուտքագրում է կառուցապատողը։',
+      add: 'Ավելացնել կողմ', inviteEmail: 'Հրավերի էլ. հասցե (ընտրովի)', link: 'Հրավերի հղում', copy: 'Պատճենել',
+      status: { none: 'Չի օգտվում հարթակից', invited: 'Հրավիրված', accepted: 'Միացած' },
+    },
+    members: {
+      add: 'Ավելացնել մասնակից', user: 'Օգտատեր', roles: 'Դերեր', approvals: 'Հաստատման իրավունքներ', prices: 'Գների տեսանելիություն',
+      pricesDefault: 'Ըստ դերի', pricesYes: 'Բացված', pricesNo: 'Փակված', party: 'Կողմ', side: 'Կողմը նախագծում',
+      approvalNames: { act_check: 'Կատարողականի ստուգում', act_approve: 'Կատարողականի հաստատում', change_request: 'Փոփոխության հայտ', checklist: 'Ստուգաթերթ', stock_issue: 'Պահեստի ելք', payment: 'Վճարում', estimate: 'Նախահաշիվ' },
+      hint: 'Մեկ մարդը կարող է ունենալ մի քանի դեր։ Հաստատման իրավունքը տրվում է առանձին՝ մուտքագրման իրավունքից անկախ։',
+      matrix: 'Դեր × բաժին մատրից',
+    },
+    levels: { none: '—', view: 'Դիտում', edit: 'Մուտքագրում' },
+    org: {
+      title: 'Կազմակերպություն', plan: 'Փաթեթ', planHint: 'Ցածր փաթեթից բարձրին անցնելիս տվյալները չեն կորչում։',
+      planFeatures: {
+        '1': 'Մեկ նախագիծ · ծավալ, նախահաշիվ, ժամանակացույց · միայն պլան',
+        '2': 'Մեկ նախագիծ · պլան և փաստ · գնումներ մեկ պահեստով · կատարողական մեկ հաստատումով · ~55 $/ամիս',
+        '3': 'Մի քանի նախագիծ, ծրագիր, պորտֆոլիո · կառուցապատող և կապալառու · ռիսկեր, շահակիցներ, ռեգիստրներ, ստուգաթերթեր, փոփոխության հայտեր',
+      },
+      choose: 'Ընտրել', current: 'Ընթացիկ', users: 'Աշխատակիցներ', addUser: 'Ավելացնել աշխատակից', admin: 'Կառավարիչ',
+      programs: 'Ծրագրեր', fx: 'Փոխարժեքներ (դրամ 1 միավորի դիմաց)', addRate: 'Ավելացնել փոխարժեք', rate: 'Փոխարժեք', baseCurrency: 'Հիմնական արժույթ',
+      title2: 'Պաշտոն', password: 'Ժամանակավոր գաղտնաբառ', profile: 'Իմ պրոֆիլը', newPassword: 'Նոր գաղտնաբառ',
+    },
+  },
+  ru: {
+    title: 'Настройки проекта',
+    tabs: { general: 'Общие', finance: 'Коэффициенты и проценты', structure: 'Здания', parties: 'Стороны', members: 'Участники и роли' },
+    general: { address: 'Адрес', region: 'Регион', buildingType: 'Тип здания (для ИИ-рисков)', statusDate: 'Дата данных', statusDateHint: 'Пусто — сегодня', primary: 'Сделать моим основным проектом (дашборд)' },
+    fin: {
+      materialFactor: 'Коэффициент материалов', materialFactorHint: 'Стоимость материала = норма × цена × коэффициент', overheadPct: 'Накладные расходы, %',
+      profitPct: 'Прибыль, %', contingencyPct: 'Непредвиденные, %', vatPct: 'НДС, %', chainHint: 'Начисляются последовательно: накладные → прибыль → непредвиденные → НДС',
+      paymentDelayDays: 'Задержка оплаты, дн.', retentionPct: 'Удержание (гарантийное), %', advanceRecoveryPct: 'Погашение аванса, %',
+      varianceThresholdPct: 'Порог отклонения, % (причина и действие)', autoWriteOff: 'Автоматически списывать материал по норме при завершении работы',
+      workdays: 'Рабочие дни', days: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+    },
+    structure: { hint: 'В проекте с одним зданием уровень здания заполняется автоматически. Несколько зданий могут быть отдельными проектами одной программы.', add: 'Добавить здание' },
+    parties: {
+      hint: 'Если сторона тоже пользуется платформой, синхронизация включается приглашением — по согласию обеих сторон. Если подрядчик не пользуется платформой, его данные вводит девелопер.',
+      add: 'Добавить сторону', inviteEmail: 'Email для приглашения (необязательно)', link: 'Ссылка-приглашение', copy: 'Копировать',
+      status: { none: 'Не пользуется платформой', invited: 'Приглашён', accepted: 'Подключён' },
+    },
+    members: {
+      add: 'Добавить участника', user: 'Пользователь', roles: 'Роли', approvals: 'Права утверждения', prices: 'Видимость цен', pricesDefault: 'По роли',
+      pricesYes: 'Открыты', pricesNo: 'Скрыты', party: 'Сторона', side: 'Сторона в проекте',
+      approvalNames: { act_check: 'Проверка акта', act_approve: 'Утверждение акта', change_request: 'Запрос на изменение', checklist: 'Чек-лист', stock_issue: 'Отпуск со склада', payment: 'Платёж', estimate: 'Смета' },
+      hint: 'У одного человека может быть несколько ролей. Право утверждения выдаётся отдельно от права ввода.', matrix: 'Матрица ролей и разделов',
+    },
+    levels: { none: '—', view: 'Просмотр', edit: 'Ввод' },
+    org: {
+      title: 'Организация', plan: 'Пакет', planHint: 'При переходе на более высокий пакет данные не теряются.',
+      planFeatures: {
+        '1': 'Один проект · объёмы, смета, график · только план',
+        '2': 'Один проект · план и факт · закупки с одним складом · акт с одним утверждением · ~55 $/мес',
+        '3': 'Несколько проектов, программы, портфель · девелопер и подрядчик · риски, стороны, реестры, чек-листы, запросы на изменение',
+      },
+      choose: 'Выбрать', current: 'Текущий', users: 'Сотрудники', addUser: 'Добавить сотрудника', admin: 'Администратор', programs: 'Программы',
+      fx: 'Курсы валют (драм за единицу)', addRate: 'Добавить курс', rate: 'Курс', baseCurrency: 'Основная валюта', title2: 'Должность',
+      password: 'Временный пароль', profile: 'Мой профиль', newPassword: 'Новый пароль',
+    },
+  },
+  en: {
+    title: 'Project settings',
+    tabs: { general: 'General', finance: 'Factors & percentages', structure: 'Buildings', parties: 'Parties', members: 'Members & roles' },
+    general: { address: 'Address', region: 'Region', buildingType: 'Building type (for AI risks)', statusDate: 'Data date', statusDateHint: 'Empty = today', primary: 'Make it my primary project (dashboard)' },
+    fin: {
+      materialFactor: 'Material factor', materialFactorHint: 'Material value = norm × price × factor', overheadPct: 'Overheads, %', profitPct: 'Profit, %',
+      contingencyPct: 'Contingency, %', vatPct: 'VAT, %', chainHint: 'Added one after another: overheads → profit → contingency → VAT',
+      paymentDelayDays: 'Payment delay, days', retentionPct: 'Retention, %', advanceRecoveryPct: 'Advance recovery, %',
+      varianceThresholdPct: 'Deviation threshold, % (cause & action)', autoWriteOff: 'Write off materials by norm automatically when a work is finished',
+      workdays: 'Working days', days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    },
+    structure: { hint: 'A single-building project fills the building level automatically. Several buildings can be separate projects under one program.', add: 'Add building' },
+    parties: {
+      hint: 'When a party also uses the platform, synchronization starts with an invitation — both sides agree. If a contractor does not use the platform, the developer enters its data.',
+      add: 'Add party', inviteEmail: 'Invitation email (optional)', link: 'Invitation link', copy: 'Copy',
+      status: { none: 'Not on the platform', invited: 'Invited', accepted: 'Connected' },
+    },
+    members: {
+      add: 'Add member', user: 'User', roles: 'Roles', approvals: 'Approval rights', prices: 'Price visibility', pricesDefault: 'By role', pricesYes: 'Opened',
+      pricesNo: 'Hidden', party: 'Party', side: 'Side in project',
+      approvalNames: { act_check: 'Act check', act_approve: 'Act approval', change_request: 'Change request', checklist: 'Checklist', stock_issue: 'Stock issue', payment: 'Payment', estimate: 'Estimate' },
+      hint: 'One person can hold several roles. Approval rights are granted separately from entry rights.', matrix: 'Role × section matrix',
+    },
+    levels: { none: '—', view: 'View', edit: 'Enter' },
+    org: {
+      title: 'Organization', plan: 'Tier', planHint: 'Moving to a higher tier never loses data.',
+      planFeatures: {
+        '1': 'One project · scope, estimate, schedule · plan only',
+        '2': 'One project · plan & actual · purchasing with one warehouse · acts with one approval · ~$55/month',
+        '3': 'Many projects, programs, portfolio · developer & contractor · risks, stakeholders, registers, checklists, change requests',
+      },
+      choose: 'Choose', current: 'Current', users: 'Employees', addUser: 'Add employee', admin: 'Admin', programs: 'Programs',
+      fx: 'Exchange rates (AMD per unit)', addRate: 'Add rate', rate: 'Rate', baseCurrency: 'Base currency', title2: 'Job title',
+      password: 'Temporary password', profile: 'My profile', newPassword: 'New password',
+    },
+  },
 };

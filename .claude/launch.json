@@ -1,0 +1,8 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "api", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "-w", "@exact/api"], "port": 4000 },
+    { "name": "web", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "-w", "@exact/web", "--", "--port", "5300", "--strictPort"], "port": 5300 },
+    { "name": "landing", "runtimeExecutable": "npx", "runtimeArgs": ["-y", "serve", "-l", "5400", "apps/landing"], "port": 5400 }
+  ]
+}

@@ -45,6 +45,7 @@ function Shell({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const DEMO = [
+  ['anna@exact.am', 'Org admin · Exact (portfolio)'],
   ['lilit@exact.am', 'PM · Exact (developer)'],
   ['aram@exact.am', 'Client / director · Exact'],
   ['ruben@norma.am', 'PM · Norma (contractor)'],

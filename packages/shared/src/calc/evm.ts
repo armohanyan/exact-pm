@@ -46,7 +46,7 @@ export function projectIndicators(args: {
   const elapsed = Math.max(0, diffDays(dataDate, args.plannedStart) + 1);
   const remaining = Math.max(0, totalDays - elapsed);
   const forecastFinish =
-    dataDate < args.plannedStart ? args.plannedFinish : addDays(dataDate, Math.round(remaining / Math.max(spi, 0.05)));
+    dataDate < args.plannedStart ? args.plannedFinish : addDays(dataDate, Math.round(remaining / Math.max(spi, 0.3)) /* SPI floored so an early zero-progress month does not explode the forecast */);
   const scheduleDays = diffDays(forecastFinish, args.plannedFinish); // + = late
   const costVariance = round2(ac - ev); // + = overspent
   const eac = round2(cpi > 0 ? bac / cpi : bac);
