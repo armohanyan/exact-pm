@@ -4,7 +4,7 @@ Construction project management platform for the project manager — scope, esti
 quality, risks, stakeholders and governance in one place. The sections follow the 7 PMBOK 8 performance domains and all
 of them meet in the **work package**.
 
-> Landing page: https://armohanyan.github.io/exact-pm/ · old static demo: https://armohanyan.github.io/exact-pm/legacy-demo/
+> Landing page: https://armohanyan.github.io/exact-pm/landing/ · old static demo: https://armohanyan.github.io/exact-pm/ (published from the `gh-pages` branch)
 >
 > Status: pre-release (pilot: Exact Management + Norma Construction). The coming-soon landing page lives in [`apps/landing`](apps/landing/index.html).
 > The original static demo of 09.12.2026 is kept in [`legacy-demo/`](legacy-demo/).
