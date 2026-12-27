@@ -25,7 +25,7 @@ import {
   workPackages,
 } from '../db/schema';
 import { env } from '../env';
-import { STATUS_DATE, type SeedCtx } from './core';
+import type { SeedCtx } from './core';
 
 /** Deterministic pseudo-random numbers so every seed gives the same demo. */
 function mulberry32(a: number) {
