@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Exact PM — շինարարական նախագծերի կառավարման հարթակ · Coming soon</title>
+<meta name="description" content="Exact PM — the construction project manager's platform: scope, estimate, schedule, resources, cash flow, quality and governance in one place. Coming soon." />
+<meta name="theme-color" content="#0f1d4a" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0f172a; --muted: #5b6478; --line: #e5e8f0; --bg: #f7f8fb;
+    --navy: #0f1d4a; --navy-2: #1e3a8a; --blue: #2549ea; --amber: #f5b301; --green: #10b981; --red: #f43f5e; --yellow: #f59e0b;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Inter', 'Noto Sans Armenian', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(12px); background: rgba(15, 29, 74, .82); border-bottom: 1px solid rgba(255,255,255,.08); }
+  nav .wrap { display: flex; align-items: center; gap: 16px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 18px; letter-spacing: -.01em; }
+  .logo svg { width: 30px; height: 30px; }
+  nav .links { display: flex; gap: 22px; margin-left: 24px; color: #c7d2fe; font-size: 14px; }
+  nav .links a:hover { color: #fff; }
+  nav .spacer { flex: 1; }
+  .lang { display: flex; border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,.18); }
+  .lang button { background: transparent; border: 0; color: #c7d2fe; font: 600 12px/1 inherit; padding: 8px 10px; cursor: pointer; text-transform: uppercase; }
+  .lang button.on { background: #fff; color: var(--navy); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.soon { background: rgba(245,179,1,.16); color: #fcd34d; border: 1px solid rgba(245,179,1,.35); }
+  .pill.soon i { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 0 rgba(245,179,1,.7); animation: pulse 1.8s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(245,179,1,.6);} 70% { box-shadow: 0 0 0 10px rgba(245,179,1,0);} 100% { box-shadow: 0 0 0 0 rgba(245,179,1,0);} }
+  /* hero */
+  .hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(1200px 600px at 80% -10%, #3b5bdb 0%, transparent 60%), radial-gradient(900px 500px at -10% 110%, #1e40af 0%, transparent 55%), var(--navy); padding: 72px 0 96px; }
+  .hero::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(to bottom, #000 30%, transparent 95%); pointer-events: none; }
+  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 4.6vw, 58px); line-height: 1.08; letter-spacing: -.025em; margin: 18px 0 18px; font-weight: 800; }
+  .hero h1 em { font-style: normal; background: linear-gradient(90deg, #fcd34d, #fbbf24 40%, #fde68a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { font-size: 18px; color: #c7d2fe; max-width: 560px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 12px; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; }
+  .btn.primary { background: var(--amber); color: var(--navy); box-shadow: 0 10px 30px -10px rgba(245,179,1,.6); }
+  .btn.ghost { color: #e0e7ff; border: 1px solid rgba(255,255,255,.22); }
+  .hero .meta { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 18px; color: #a5b4fc; font-size: 13px; }
+  .hero .meta span::before { content: '✓'; color: var(--amber); margin-right: 6px; font-weight: 700; }
+  /* mock */
+  .mock { background: #fff; color: var(--ink); border-radius: 22px; padding: 18px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.1); transform: perspective(1400px) rotateY(-7deg) rotateX(3deg); }
+  .mock .bar { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+  .mock .bar b { color: var(--ink); }
+  .mock .bar .chev { color: #cbd5e1; }
+  .mock .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile { border-radius: 14px; padding: 12px 14px; }
+  .tile small { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; opacity: .75; }
+  .tile strong { display: block; font-size: 22px; margin-top: 4px; font-weight: 800; }
+  .tile span { font-size: 11px; opacity: .8; }
+  .t-red { background: #fff1f2; color: #be123c; box-shadow: inset 0 0 0 1px #fecdd3; }
+  .t-yel { background: #fffbeb; color: #b45309; box-shadow: inset 0 0 0 1px #fde68a; }
+  .t-grn { background: #ecfdf5; color: #047857; box-shadow: inset 0 0 0 1px #a7f3d0; }
+  .mock .chart { margin-top: 10px; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .mock .chart small { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  .mock .list { margin-top: 10px; display: grid; gap: 6px; }
+  .mock .li { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 7px 10px; border-radius: 10px; background: #f8fafc; }
+  .mock .li .tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: #e0e7ff; color: var(--blue); }
+  .mock .li .tag.r { background: #ffe4e6; color: #be123c; }
+  .mock .li em { margin-left: auto; font-style: normal; color: var(--muted); font-size: 11px; }
+  /* sections */
+  section { padding: 92px 0; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); }
+  h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.15; letter-spacing: -.02em; margin: 10px 0 14px; font-weight: 800; }
+  .sub { color: var(--muted); font-size: 17px; max-width: 720px; margin: 0; }
+  /* flow */
+  .flow { margin-top: 44px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; position: relative; }
+  .flow::before { content: ''; position: absolute; left: 4%; right: 4%; top: 30px; height: 2px; background: linear-gradient(90deg, var(--blue), var(--amber)); opacity: .35; }
+  .step { position: relative; text-align: center; }
+  .step .dot { width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 18px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; font-size: 24px; box-shadow: 0 10px 24px -14px rgba(37,73,234,.5); }
+  .step b { display: block; font-size: 14px; }
+  .step span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  /* domains */
+  .domains { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(15,29,74,.35); }
+  .card .n { font-size: 12px; font-weight: 800; color: var(--blue); background: #eef2ff; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; }
+  .card h3 { margin: 14px 0 6px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .q { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--navy-2); }
+  .card.wp { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border: 0; }
+  .card.wp p { color: #c7d2fe; }
+  .card.wp .n { background: rgba(255,255,255,.12); color: var(--amber); }
+  /* sides */
+  .dark { background: var(--navy); color: #fff; }
+  .dark .sub { color: #c7d2fe; }
+  .dark .eyebrow { color: var(--amber); }
+  .sides { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .side { border-radius: var(--radius); padding: 26px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+  .side h3 { margin: 0 0 6px; font-size: 20px; }
+  .side p { margin: 0 0 14px; color: #c7d2fe; font-size: 14px; }
+  .side ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+  .side li { display: flex; gap: 10px; }
+  .side li::before { content: '→'; color: var(--amber); font-weight: 700; }
+  .sync { margin-top: 18px; text-align: center; color: #a5b4fc; font-size: 14px; }
+  /* rhythm */
+  .rhythm { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .rhythm .card .when { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--amber); }
+  .lights { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .light { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
+  .light i { width: 10px; height: 10px; border-radius: 50%; }
+  /* plans */
+  .plans { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .plan { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; }
+  .plan.featured { border: 2px solid var(--blue); box-shadow: 0 30px 60px -36px rgba(37,73,234,.6); position: relative; }
+  .plan .badge { position: absolute; top: -12px; left: 24px; background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .plan h3 { margin: 0; font-size: 20px; }
+  .plan .price { font-size: 30px; font-weight: 800; margin: 10px 0 2px; letter-spacing: -.02em; }
+  .plan .for { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  .plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 14px; }
+  .plan li { display: flex; gap: 10px; }
+  .plan li::before { content: '✓'; color: var(--green); font-weight: 800; }
+  .plan li.no { color: #94a3b8; }
+  .plan li.no::before { content: '—'; color: #cbd5e1; }
+  /* facts */
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 40px; }
+  .fact { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .fact strong { font-size: 30px; font-weight: 800; letter-spacing: -.02em; color: var(--navy-2); display: block; }
+  .fact span { color: var(--muted); font-size: 14px; }
+  /* soon */
+  .soon-box { border-radius: 28px; padding: 56px; text-align: center; color: #fff; background: radial-gradient(700px 300px at 50% 0%, #3b5bdb, transparent 70%), var(--navy); position: relative; overflow: hidden; }
+  .soon-box h2 { margin-top: 16px; }
+  .soon-box p { color: #c7d2fe; max-width: 620px; margin: 0 auto 26px; font-size: 17px; }
+  .count { display: inline-flex; gap: 14px; margin-bottom: 26px; }
+  .count div { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 12px 16px; min-width: 84px; }
+  .count b { display: block; font-size: 28px; font-weight: 800; }
+  .count small { color: #a5b4fc; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+  /* responsive */
+  @media (max-width: 960px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .mock { transform: none; }
+    nav .links { display: none; }
+    .domains { grid-template-columns: repeat(2, 1fr); }
+    .flow { grid-template-columns: repeat(4, 1fr); row-gap: 26px; }
+    .flow::before { display: none; }
+    .plans, .rhythm, .sides { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .domains, .facts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 64px 0; }
+    .soon-box { padding: 36px 20px; }
+    nav .pill.soon { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2549ea"/><path d="M9 22V10h10M9 16h8M9 22h10" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      Exact PM
+    </a>
+    <div class="links">
+      <a href="#how" data-i="nav.how"></a>
+      <a href="#domains" data-i="nav.domains"></a>
+      <a href="#sides" data-i="nav.sides"></a>
+      <a href="#plans" data-i="nav.plans"></a>
+    </div>
+    <div class="spacer"></div>
+    <span class="pill soon"><i></i><span data-i="soon.pill"></span></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="hy">Հայ</button><button data-l="ru">Ru</button><button data-l="en">En</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="pill soon"><i></i><span data-i="soon.pill"></span></span>
+      <h1 data-i="hero.title" data-html></h1>
+      <p class="lead" data-i="hero.lead"></p>
+      <div class="cta">
+        <a class="btn primary" href="#soon" data-i="hero.cta"></a>
+        <a class="btn ghost" href="#how" data-i="hero.cta2"></a>
+      </div>
+      <div class="meta"><span data-i="hero.m1"></span><span data-i="hero.m2"></span><span data-i="hero.m3"></span></div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><span data-i="mock.portfolio"></span><span class="chev">›</span><span data-i="mock.program"></span><span class="chev">›</span><b data-i="mock.project"></b></div>
+      <div class="row">
+        <div class="tile t-red"><small data-i="mock.q1"></small><strong data-i="mock.a1"></strong><span data-i="mock.s1"></span></div>
+        <div class="tile t-yel"><small data-i="mock.q2"></small><strong data-i="mock.a2"></strong><span data-i="mock.s2"></span></div>
+      </div>
+      <div class="chart">
+        <small data-i="mock.curve"></small>
+        <svg viewBox="0 0 320 96" width="100%" height="96" role="img">
+          <path d="M0 90 C60 86 90 70 140 52 S230 18 320 8" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4"/>
+          <path d="M0 90 C60 88 90 76 140 62 S190 46 214 41" fill="none" stroke="#2549ea" stroke-width="3"/>
+          <path d="M0 90 C60 87 90 73 140 57 S190 40 214 36" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <line x1="214" y1="0" x2="214" y2="96" stroke="#0f172a" stroke-width="1" stroke-dasharray="2 3"/>
+        </svg>
+      </div>
+      <div class="list">
+        <div class="li"><span class="tag" data-i="mock.t1"></span><span data-i="mock.l1"></span><em data-i="mock.e1"></em></div>
+        <div class="li"><span class="tag r" data-i="mock.t2"></span><span data-i="mock.l2"></span><em data-i="mock.e2"></em></div>
+        <div class="li"><span class="tag" data-i="mock.t3"></span><span data-i="mock.l3"></span><em data-i="mock.e3"></em></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="eyebrow" data-i="how.eyebrow"></div>
+    <h2 data-i="how.title"></h2>
+    <p class="sub" data-i="how.sub"></p>
+    <div class="flow">
+      <div class="step"><div class="dot">📐</div><b data-i="flow.1"></b><span data-i="flow.1s"></span></div>
+      <div class="step"><div class="dot">🧮</div><b data-i="flow.2"></b><span data-i="flow.2s"></span></div>
+      <div class="step"><div class="dot">🗓️</div><b data-i="flow.3"></b><span data-i="flow.3s"></span></div>
+      <div class="step"><div class="dot">🧱</div><b data-i="flow.4"></b><span data-i="flow.4s"></span></div>
+      <div class="step"><div class="dot">💸</div><b data-i="flow.5"></b><span data-i="flow.5s"></span></div>
+      <div class="step"><div class="dot">✅</div><b data-i="flow.6"></b><span data-i="flow.6s"></span></div>
+      <div class="step"><div class="dot">📊</div><b data-i="flow.7"></b><span data-i="flow.7s"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="domains" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow" data-i="dom.eyebrow"></div>
+    <h2 data-i="dom.title"></h2>
+    <p class="sub" data-i="dom.sub"></p>
+    <div class="domains">
+      <div class="card"><div class="n">1</div><h3 data-i="d1.t"></h3><p data-i="d1.p"></p><div class="q" data-i="d1.q"></div></div>
+      <div class="card"><div class="n">2</div><h3 data-i="d2.t"></h3><p data-i="d2.p"></p><div class="q" data-i="d2.q"></div></div>
+      <div class="card"><div class="n">3</div><h3 data-i="d3.t"></h3><p data-i="d3.p"></p><div class="q" data-i="d3.q"></div></div>
+      <div class="card"><div class="n">4</div><h3 data-i="d4.t"></h3><p data-i="d4.p"></p><div class="q" data-i="d4.q"></div></div>
+      <div class="card"><div class="n">5</div><h3 data-i="d5.t"></h3><p data-i="d5.p"></p><div class="q" data-i="d5.q"></div></div>
+      <div class="card"><div class="n">6</div><h3 data-i="d6.t"></h3><p data-i="d6.p"></p><div class="q" data-i="d6.q"></div></div>
+      <div class="card"><div class="n">7</div><h3 data-i="d7.t"></h3><p data-i="d7.p"></p><div class="q" data-i="d7.q"></div></div>
+      <div class="card wp"><div class="n">★</div><h3 data-i="wp.t"></h3><p data-i="wp.p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sides" class="dark">
+  <div class="wrap">
+    <div class="eyebrow" data-i="sides.eyebrow"></div>
+    <h2 data-i="sides.title"></h2>
+    <p class="sub" data-i="sides.sub"></p>
+    <div class="sides">
+      <div class="side"><h3 data-i="sides.dev"></h3><p data-i="sides.devp"></p><ul><li data-i="sides.dev1"></li><li data-i="sides.dev2"></li><li data-i="sides.dev3"></li><li data-i="sides.dev4"></li></ul></div>
+      <div class="side"><h3 data-i="sides.con"></h3><p data-i="sides.conp"></p><ul><li data-i="sides.con1"></li><li data-i="sides.con2"></li><li data-i="sides.con3"></li><li data-i="sides.con4"></li></ul></div>
+    </div>
+    <p class="sync" data-i="sides.sync"></p>
+  </div>
+</section>
+
+<section id="control">
+  <div class="wrap">
+    <div class="eyebrow" data-i="rh.eyebrow"></div>
+    <h2 data-i="rh.title"></h2>
+    <p class="sub" data-i="rh.sub"></p>
+    <div class="rhythm">
+      <div class="card"><div class="when" data-i="rh.d"></div><h3 data-i="rh.dt"></h3><p data-i="rh.dp"></p></div>
+      <div class="card"><div class="when" data-i="rh.w"></div><h3 data-i="rh.wt"></h3><p data-i="rh.wp"></p></div>
+      <div class="card"><div class="when" data-i="rh.m"></div><h3 data-i="rh.mt"></h3><p data-i="rh.mp"></p></div>
+    </div>
+    <div class="lights">
+      <div class="light"><i style="background:var(--green)"></i><span data-i="rh.g"></span></div>
+      <div class="light"><i style="background:var(--yellow)"></i><span data-i="rh.y"></span></div>
+      <div class="light"><i style="background:var(--red)"></i><span data-i="rh.r"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow" data-i="pl.eyebrow"></div>
+    <h2 data-i="pl.title"></h2>
+    <p class="sub" data-i="pl.sub"></p>
+    <div class="plans">
+      <div class="plan"><h3 data-i="pl.1"></h3><div class="price" data-i="pl.1p"></div><div class="for" data-i="pl.1f"></div>
+        <ul><li data-i="pl.a"></li><li data-i="pl.b"></li><li class="no" data-i="pl.c"></li><li class="no" data-i="pl.d"></li><li class="no" data-i="pl.e"></li></ul></div>
+      <div class="plan"><h3 data-i="pl.2"></h3><div class="price" data-i="pl.2p"></div><div class="for" data-i="pl.2f"></div>
+        <ul><li data-i="pl.a"></li><li data-i="pl.c"></li><li data-i="pl.d2"></li><li data-i="pl.e2"></li><li class="no" data-i="pl.f"></li></ul></div>
+      <div class="plan featured"><span class="badge" data-i="pl.best"></span><h3 data-i="pl.3"></h3><div class="price" data-i="pl.3p"></div><div class="for" data-i="pl.3f"></div>
+        <ul><li data-i="pl.g"></li><li data-i="pl.h"></li><li data-i="pl.i"></li><li data-i="pl.f"></li><li data-i="pl.j"></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow" data-i="fx.eyebrow"></div>
+    <h2 data-i="fx.title"></h2>
+    <div class="facts">
+      <div class="fact"><strong>3</strong><span data-i="fx.1"></span></div>
+      <div class="fact"><strong>֏ $ € ₽</strong><span data-i="fx.2"></span></div>
+      <div class="fact"><strong>📱</strong><span data-i="fx.3"></span></div>
+      <div class="fact"><strong>AI</strong><span data-i="fx.4"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="soon" style="padding-top:0">
+  <div class="wrap">
+    <div class="soon-box">
+      <span class="pill soon"><i></i><span data-i="soon.pill"></span></span>
+      <h2 data-i="soon.title"></h2>
+      <p data-i="soon.text"></p>
+      <div class="count" id="count">
+        <div><b id="cd-d">—</b><small data-i="soon.days"></small></div>
+        <div><b id="cd-h">—</b><small data-i="soon.hours"></small></div>
+        <div><b id="cd-m">—</b><small data-i="soon.mins"></small></div>
+      </div>
+      <div><span class="pill" style="background:rgba(255,255,255,.08);color:#e0e7ff;border:1px solid rgba(255,255,255,.16)" data-i="soon.pilot"></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Exact PM</span>
+    <span data-i="foot"></span>
+  </div>
+</footer>
+
+<script>
+/* Launch target used by the countdown — adjust when the release date is fixed. */
+const LAUNCH = new Date('2027-03-01T09:00:00+04:00');
+
+const T = {
+  hy: {
+    'nav.how': 'Ինչպես է աշխատում', 'nav.domains': '7 տիրույթ', 'nav.sides': 'Կառուցապատող և կապալառու', 'nav.plans': 'Փաթեթներ',
+    'soon.pill': 'Շուտով',
+    'hero.title': 'Շինարարական նախագիծը՝ <em>մեկ հարթակում</em>',
+    'hero.lead': 'Exact PM-ը նախագծի ղեկավարի գործիքն է․ ծավալաթերթից մինչև կատարողական, նախահաշվից մինչև Cash Flow՝ պարզ ինտերֆեյսով և հաճելի դասավորությամբ։',
+    'hero.cta': 'Թողարկման մասին', 'hero.cta2': 'Ինչպես է աշխատում',
+    'hero.m1': 'PMBOK 8-ի 7 տիրույթ', 'hero.m2': 'Հայերեն · Русский · English', 'hero.m3': 'Աշխատում է հեռախոսով',
+    'mock.portfolio': 'Պորտֆոլիո', 'mock.program': 'Ծրագիր', 'mock.project': 'Բլոկ Բ',
+    'mock.q1': 'Ժամկետից հե՞տ ենք', 'mock.a1': '12 օր հետ ենք', 'mock.s1': 'Կանխատեսվող ավարտ՝ 10.11.2027',
+    'mock.q2': 'Ծախսը պլանի համեմատ', 'mock.a2': '+7.2%', 'mock.s2': '18 մլն ֏ ավել',
+    'mock.curve': 'Պլան · Կատարված · Փաստացի ծախս',
+    'mock.t1': 'Կատարողական', 'mock.l1': '№10 · նոյեմբեր', 'mock.e1': 'հաստատման է սպասում',
+    'mock.t2': 'Կրիտիկական', 'mock.l2': 'Ծածկի սալեր, 7–12 հարկ', 'mock.e2': 'պլան 18% · փաստ 6%',
+    'mock.t3': 'Փոփ. հայտ', 'mock.l3': 'CR-2 · Ճակատային վահանակներ', 'mock.e3': '+9.6 մլն ֏',
+    'how.eyebrow': 'Ինչպես է աշխատում', 'how.title': 'Ամեն ինչ սկսվում է ծավալից',
+    'how.sub': 'Մեկ անգամ մուտքագրված ծավալն ինքն է ձևավորում նախահաշիվը, ժամանակացույցի տողերը և ռեսուրսների պահանջարկը։ Ցանկացած փոփոխություն անցնում է փոփոխության հայտով և նորից սկսվում ծավալից։',
+    'flow.1': 'Ծավալ', 'flow.1s': 'Ծավալաթերթ՝ բաժանված աշխատանքային փաթեթների',
+    'flow.2': 'Նախահաշիվ', 'flow.2s': 'Ծավալ × միավոր արժեք, նորմատիվ բազայից',
+    'flow.3': 'Ժամանակացույց', 'flow.3s': 'Նույն տողերը, լրացրեք միայն սկիզբն ու ավարտը',
+    'flow.4': 'Ռեսուրսներ', 'flow.4s': 'Երբ և որքան մարդ, տեխնիկա, նյութ',
+    'flow.5': 'Cash Flow', 'flow.5s': 'Ամեն ամսվա մուտքերն ու ելքերը',
+    'flow.6': 'Կատարողական', 'flow.6s': 'Ստուգում, հաստատում, PDF՝ ստորագրելու',
+    'flow.7': 'Dashboard', 'flow.7s': 'Պլան-փաստ՝ պարզ բառերով և գույնով',
+    'dom.eyebrow': '7 տիրույթ', 'dom.title': 'Բոլոր տիրույթները միանում են աշխատանքային փաթեթում',
+    'dom.sub': 'Հարթակի բաժինները համընկնում են PMBOK 8-ի կատարողական տիրույթների հետ, բայց 40 գործընթացները չեն ծանրաբեռնում ինտերֆեյսը․ մնում է միայն այն, ինչ պետք է վերահսկելու համար։',
+    'd1.t': 'Ծավալ', 'd1.p': 'Ծավալաթերթ՝ շենք › փաթեթ › աշխատանք, հաշվարկի բանաձևով, Excel ներմուծում։', 'd1.q': 'Ի՞նչ ենք կառուցում և որքա՞ն',
+    'd2.t': 'Ֆինանսներ', 'd2.p': 'Նախահաշիվ, պայմանագրեր, ակտեր, վճարումներ, Cash Flow, չորս արժույթ։', 'd2.q': 'Ի՞նչ արժե, ի՞նչ ենք ծախսել և վճարել',
+    'd3.t': 'Ժամանակացույց', 'd3.p': 'Gantt, կրիտիկական ուղի, baseline, ուշացող աշխատանքներ։', 'd3.q': 'Ե՞րբ և ի՞նչ հերթականությամբ',
+    'd4.t': 'Ռեսուրսներ', 'd4.p': 'Պահանջարկ, գնումներ, պահեստ, ելք՝ միայն փաթեթի վրա, օրական մատյան։', 'd4.q': 'Ո՞վ և ինչո՞վ է կատարում',
+    'd5.t': 'Ռիսկեր', 'd5.p': 'Ռիսկերի մատյան, արձագանքման գործողություններ, AI առաջարկներ՝ մարդու հաստատմամբ։', 'd5.q': 'Ի՞նչը կարող է խանգարել',
+    'd6.t': 'Շահակիցներ', 'd6.p': 'Ով ինչ հաշվետվություն և երբ է ստանում՝ ավտոմատ հանձնարարություններով։', 'd6.q': 'Ո՞վ է ազդում և ի՞նչ պետք է իմանա',
+    'd7.t': 'Կառավարման համակարգ', 'd7.p': 'Փոփոխության հայտեր, լիազորումներ, ստուգաթերթեր, ժողովներ, որոշումներ։', 'd7.q': 'Ո՞վ է որոշում և ինչպե՞ս ենք վերահսկում',
+    'wp.t': 'Աշխատանքային փաթեթ', 'wp.p': 'Բոլոր տիրույթների հանգույցը․ պլանային և փաստացի ծախսը համեմատվում է նույն փաթեթի մակարդակում։',
+    'sides.eyebrow': 'Կառուցապատող և կապալառու', 'sides.title': 'Երկու կողմ, մեկ նախագիծ',
+    'sides.sub': 'Յուրաքանչյուր կողմ տեսնում է միայն իր դաշտը։ Երբ երկուսն էլ հարթակում են, ժամանակացույցը, կատարողականը և առաջադրանքները համաժամեցվում են։',
+    'sides.dev': 'Կառուցապատող', 'sides.devp': 'Համակարգում է կապալառուներին և վերահսկում ամբողջ գործընթացը։',
+    'sides.dev1': 'Բոլոր կապալառուների ժամանակացույցերը մեկ տեղում', 'sides.dev2': 'Պայմանագրային արժեքներ, կատարողականներ, վճարումներ', 'sides.dev3': 'Փաստացի Cash Flow՝ նախագծի, ծրագրի և պորտֆոլիոյի մակարդակում', 'sides.dev4': 'Ինքնարժեքը չի երևում՝ միայն պայմանագրայինը',
+    'sides.con': 'Կապալառու', 'sides.conp': 'Կառավարում է գնումները, աշխատուժը, ինքնարժեքը և ժամանակացույցը։',
+    'sides.con1': 'Իր ժամանակացույցը՝ ակտիվ, մյուսներինը՝ պասիվ', 'sides.con2': 'Օրական ծախս, պահեստ, նյութի ելք ըստ փաթեթի', 'sides.con3': 'Ինքնարժեք և պլան-փաստ համեմատություն', 'sides.con4': 'Կատարողականը ներկայացնում է, հաստատվածը նույնն է երկու կողմում',
+    'sides.sync': 'Համաժամեցումը միանում է երկու կողմի համաձայնությամբ՝ հրավերով։',
+    'rh.eyebrow': 'Վերահսկման ռիթմ', 'rh.title': 'Ամեն օր փաստ, ամեն շաբաթ շեղումներ, ամեն ամիս կատարողական',
+    'rh.sub': 'Վերահսկողությունն ունի հստակ կանոններ՝ որակ, անվտանգություն, ծախս և ժամկետ։',
+    'rh.d': 'Ամեն օր', 'rh.dt': 'Օրական մատյան', 'rh.dp': 'Տեղամասի ինժեները գրանցում է կատարվածը, մարդկանց, տեխնիկան, եղանակը, խոչընդոտները և լուսանկարները՝ հեռախոսից։',
+    'rh.w': 'Ամեն շաբաթ', 'rh.wt': 'Ժողով՝ պատրաստի օրակարգով', 'rh.wp': 'Ստուգումների բաց հարցերն ավտոմատ անցնում են հաջորդ հանդիպման օրակարգ, որոշումները դառնում են հանձնարարություններ։',
+    'rh.m': 'Ամեն ամիս', 'rh.mt': 'Կատարողական և կանխատեսում', 'rh.mp': 'Կատարված ծավալը մուտքագրվում է, ստուգվում և հաստատվում, իսկ ավարտի, արժեքի և Cash Flow-ի կանխատեսումը թարմանում է։',
+    'rh.g': 'մինչև 5%՝ կանաչ', 'rh.y': '5–10%՝ դեղին', 'rh.r': 'ավելին՝ կարմիր',
+    'pl.eyebrow': 'Փաթեթներ', 'pl.title': 'Փոքր վերանորոգումից մինչև կառուցապատման պորտֆոլիո', 'pl.sub': 'Ցածր փաթեթից բարձրին կարելի է անցնել՝ առանց տվյալների կորստի։',
+    'pl.1': '1-ին փաթեթ', 'pl.1p': 'Անվճար', 'pl.1f': 'Բնակարանների և տարածքների վերանորոգում',
+    'pl.2': '2-րդ փաթեթ', 'pl.2p': '≈ 55 $ / ամիս', 'pl.2f': 'Փոքր շինարարական նախագծեր',
+    'pl.3': '3-րդ փաթեթ', 'pl.3p': 'Ամբողջական', 'pl.3f': 'Կառուցապատող և շինարարական կազմակերպություններ',
+    'pl.best': 'Կառուցապատողների համար',
+    'pl.a': 'Մեկ նախագիծ', 'pl.b': 'Ծավալ, նախահաշիվ, ժամանակացույց՝ պլան', 'pl.c': 'Փաստացի ծախսեր և ժամկետներ', 'pl.d': 'Գնումներ և պահեստ', 'pl.e': 'Կատարողական',
+    'pl.d2': 'Գնումներ մեկ պահեստով, ելք ըստ փաթեթի', 'pl.e2': 'Ավտոմատ կատարողական՝ մեկ հաստատմամբ', 'pl.f': 'Ռիսկեր, շահակիցներ, ռեգիստրներ, ստուգաթերթեր',
+    'pl.g': 'Մի քանի նախագիծ, ծրագիր, պորտֆոլիո', 'pl.h': 'Կառուցապատման և շինարարական նախագծեր', 'pl.i': 'Կատարողական՝ երկու ստուգում + պատվիրատուի հաստատում', 'pl.j': 'Փոփոխության հայտեր և բոլոր փաստաթղթերը',
+    'fx.eyebrow': 'Հայաստանի շինարարության համար', 'fx.title': 'Կառուցված տեղական իրականության շուրջ',
+    'fx.1': 'լեզու՝ մենյու և տպվող ձևեր (հայերեն, ռուսերեն, անգլերեն)', 'fx.2': 'արժույթ՝ օրվա փոխարժեքով, ամփոփումը՝ հիմնական արժույթով', 'fx.3': 'Շինհրապարակում՝ հեռախոսից, առաջին տարբերակից', 'fx.4': 'Ռիսկերի առաջարկներ՝ ըստ նախագծի տեսակի և տեղադիրքի',
+    'soon.title': 'Exact PM-ը շուտով հասանելի կլինի', 'soon.text': 'Այժմ ընթանում է պիլոտային փուլը իրական նախագծի վրա։ Թողարկումը նախատեսված է 2027 թվականի գարնանը։',
+    'soon.days': 'օր', 'soon.hours': 'ժամ', 'soon.mins': 'րոպե', 'soon.pilot': 'Պիլոտ՝ Exact Management + Norma Construction',
+    'foot': 'Շինարարական նախագծերի կառավարման հարթակ',
+  },
+  ru: {
+    'nav.how': 'Как это работает', 'nav.domains': '7 доменов', 'nav.sides': 'Девелопер и подрядчик', 'nav.plans': 'Пакеты',
+    'soon.pill': 'Скоро',
+    'hero.title': 'Строительный проект — <em>на одной платформе</em>',
+    'hero.lead': 'Exact PM — инструмент руководителя проекта: от ведомости объёмов до акта выполненных работ, от сметы до Cash Flow — в простом и приятном интерфейсе.',
+    'hero.cta': 'О запуске', 'hero.cta2': 'Как это работает',
+    'hero.m1': '7 доменов PMBOK 8', 'hero.m2': 'Հայերեն · Русский · English', 'hero.m3': 'Работает на телефоне',
+    'mock.portfolio': 'Портфель', 'mock.program': 'Программа', 'mock.project': 'Блок Б',
+    'mock.q1': 'Отстаём от графика?', 'mock.a1': 'Отстаём на 12 дн.', 'mock.s1': 'Прогноз окончания: 10.11.2027',
+    'mock.q2': 'Затраты к плану', 'mock.a2': '+7,2%', 'mock.s2': 'на 18 млн ֏ больше',
+    'mock.curve': 'План · Освоено · Факт затрат',
+    'mock.t1': 'Акт', 'mock.l1': '№10 · ноябрь', 'mock.e1': 'ждёт утверждения',
+    'mock.t2': 'Критический', 'mock.l2': 'Плиты перекрытия, 7–12 эт.', 'mock.e2': 'план 18% · факт 6%',
+    'mock.t3': 'Изменение', 'mock.l3': 'CR-2 · Фасадные панели', 'mock.e3': '+9,6 млн ֏',
+    'how.eyebrow': 'Как это работает', 'how.title': 'Всё начинается с объёмов',
+    'how.sub': 'Объём, введённый один раз, сам формирует смету, строки графика и потребность в ресурсах. Любое изменение проходит через запрос на изменение и снова начинается с объёмов.',
+    'flow.1': 'Объёмы', 'flow.1s': 'Ведомость, разбитая на рабочие пакеты', 'flow.2': 'Смета', 'flow.2s': 'Объём × единичная расценка из нормативной базы',
+    'flow.3': 'График', 'flow.3s': 'Те же строки — введите только начало и конец', 'flow.4': 'Ресурсы', 'flow.4s': 'Когда и сколько людей, техники, материалов',
+    'flow.5': 'Cash Flow', 'flow.5s': 'Поступления и выплаты каждого месяца', 'flow.6': 'Акт', 'flow.6s': 'Проверка, утверждение, PDF на подпись',
+    'flow.7': 'Дашборд', 'flow.7s': 'План-факт простыми словами и цветом',
+    'dom.eyebrow': '7 доменов', 'dom.title': 'Все домены сходятся в рабочем пакете',
+    'dom.sub': 'Разделы платформы совпадают с доменами исполнения PMBOK 8, но 40 процессов не перегружают интерфейс: остаётся только то, что нужно для контроля проекта.',
+    'd1.t': 'Объёмы', 'd1.p': 'Ведомость: здание › пакет › работа, с формулой расчёта, импорт из Excel.', 'd1.q': 'Что строим и сколько?',
+    'd2.t': 'Финансы', 'd2.p': 'Смета, договоры, акты, платежи, Cash Flow, четыре валюты.', 'd2.q': 'Сколько стоит, сколько потратили и оплатили?',
+    'd3.t': 'График', 'd3.p': 'Гант, критический путь, базовый план, отстающие работы.', 'd3.q': 'Когда и в каком порядке?',
+    'd4.t': 'Ресурсы', 'd4.p': 'Потребность, закупки, склад, отпуск только на пакет, ежедневный журнал.', 'd4.q': 'Кто и чем выполняет?',
+    'd5.t': 'Риски', 'd5.p': 'Реестр рисков, ответные действия, предложения ИИ с подтверждением человеком.', 'd5.q': 'Что может помешать?',
+    'd6.t': 'Заинтересованные стороны', 'd6.p': 'Кто какой отчёт и когда получает — с автоматическими поручениями.', 'd6.q': 'Кто влияет и что должен знать?',
+    'd7.t': 'Система управления', 'd7.p': 'Запросы на изменение, доверенности, чек-листы, совещания, решения.', 'd7.q': 'Кто решает и как контролируем?',
+    'wp.t': 'Рабочий пакет', 'wp.p': 'Узел всех доменов: плановые и фактические затраты сравниваются на уровне одного пакета.',
+    'sides.eyebrow': 'Девелопер и подрядчик', 'sides.title': 'Две стороны, один проект',
+    'sides.sub': 'Каждая сторона видит только своё поле. Когда обе на платформе, график, акты и поручения синхронизируются.',
+    'sides.dev': 'Девелопер', 'sides.devp': 'Координирует подрядчиков и контролирует весь процесс.',
+    'sides.dev1': 'Графики всех подрядчиков в одном месте', 'sides.dev2': 'Договорные стоимости, акты, платежи', 'sides.dev3': 'Фактический Cash Flow по проекту, программе и портфелю', 'sides.dev4': 'Себестоимость не видна — только договорная',
+    'sides.con': 'Подрядчик', 'sides.conp': 'Управляет закупками, рабочей силой, себестоимостью и графиком.',
+    'sides.con1': 'Свой график — активный, чужие — пассивные', 'sides.con2': 'Ежедневные затраты, склад, отпуск по пакетам', 'sides.con3': 'Себестоимость и сравнение план-факт', 'sides.con4': 'Подаёт акт — утверждённый одинаков у обеих сторон',
+    'sides.sync': 'Синхронизация включается по согласию обеих сторон — приглашением.',
+    'rh.eyebrow': 'Ритм контроля', 'rh.title': 'Каждый день — факт, каждую неделю — отклонения, каждый месяц — акт',
+    'rh.sub': 'У контроля чёткие правила: качество, безопасность, затраты и сроки.',
+    'rh.d': 'Каждый день', 'rh.dt': 'Ежедневный журнал', 'rh.dp': 'Инженер участка с телефона фиксирует выполненное, людей, технику, погоду, помехи и фото.',
+    'rh.w': 'Каждую неделю', 'rh.wt': 'Совещание с готовой повесткой', 'rh.wp': 'Открытые вопросы проверок автоматически попадают в повестку, решения становятся поручениями.',
+    'rh.m': 'Каждый месяц', 'rh.mt': 'Акт и прогноз', 'rh.mp': 'Выполненный объём вводится, проверяется и утверждается, прогноз окончания, стоимости и Cash Flow обновляется.',
+    'rh.g': 'до 5% — зелёный', 'rh.y': '5–10% — жёлтый', 'rh.r': 'больше — красный',
+    'pl.eyebrow': 'Пакеты', 'pl.title': 'От небольшого ремонта до девелоперского портфеля', 'pl.sub': 'Переход на более высокий пакет — без потери данных.',
+    'pl.1': 'Пакет 1', 'pl.1p': 'Бесплатно', 'pl.1f': 'Ремонт квартир и помещений', 'pl.2': 'Пакет 2', 'pl.2p': '≈ $55 / мес', 'pl.2f': 'Небольшие строительные проекты',
+    'pl.3': 'Пакет 3', 'pl.3p': 'Полный', 'pl.3f': 'Девелоперы и строительные компании', 'pl.best': 'Для девелоперов',
+    'pl.a': 'Один проект', 'pl.b': 'Объёмы, смета, график — план', 'pl.c': 'Фактические затраты и сроки', 'pl.d': 'Закупки и склад', 'pl.e': 'Акты выполненных работ',
+    'pl.d2': 'Закупки с одним складом, отпуск по пакетам', 'pl.e2': 'Автоматический акт с одним утверждением', 'pl.f': 'Риски, стороны, реестры, чек-листы',
+    'pl.g': 'Несколько проектов, программы, портфель', 'pl.h': 'Девелоперские и строительные проекты', 'pl.i': 'Акт: две проверки + утверждение заказчика', 'pl.j': 'Запросы на изменение и все документы',
+    'fx.eyebrow': 'Для строительства в Армении', 'fx.title': 'Построено вокруг местной практики',
+    'fx.1': 'языка: меню и печатные формы (армянский, русский, английский)', 'fx.2': 'валюты по курсу дня, сводка в основной валюте', 'fx.3': 'На стройплощадке — с телефона, с первой версии', 'fx.4': 'Предложения рисков по типу и местоположению проекта',
+    'soon.title': 'Exact PM скоро будет доступен', 'soon.text': 'Сейчас идёт пилот на реальном проекте. Запуск запланирован на весну 2027 года.',
+    'soon.days': 'дней', 'soon.hours': 'часов', 'soon.mins': 'минут', 'soon.pilot': 'Пилот: Exact Management + Norma Construction',
+    'foot': 'Платформа управления строительными проектами',
+  },
+  en: {
+    'nav.how': 'How it works', 'nav.domains': '7 domains', 'nav.sides': 'Developer & contractor', 'nav.plans': 'Tiers',
+    'soon.pill': 'Coming soon',
+    'hero.title': 'Your construction project, <em>on one platform</em>',
+    'hero.lead': 'Exact PM is the project manager’s tool: from the bill of quantities to the monthly act, from the estimate to cash flow — with a simple, pleasant interface.',
+    'hero.cta': 'About the launch', 'hero.cta2': 'How it works',
+    'hero.m1': 'The 7 PMBOK 8 domains', 'hero.m2': 'Հայերեն · Русский · English', 'hero.m3': 'Works on a phone',
+    'mock.portfolio': 'Portfolio', 'mock.program': 'Program', 'mock.project': 'Block B',
+    'mock.q1': 'Are we behind?', 'mock.a1': '12 days behind', 'mock.s1': 'Forecast finish: 10.11.2027',
+    'mock.q2': 'Cost vs plan', 'mock.a2': '+7.2%', 'mock.s2': '֏18M over',
+    'mock.curve': 'Plan · Earned · Actual cost',
+    'mock.t1': 'Act', 'mock.l1': '#10 · November', 'mock.e1': 'awaiting approval',
+    'mock.t2': 'Critical', 'mock.l2': 'Floor slabs, levels 7–12', 'mock.e2': 'plan 18% · actual 6%',
+    'mock.t3': 'Change', 'mock.l3': 'CR-2 · Facade panels', 'mock.e3': '+֏9.6M',
+    'how.eyebrow': 'How it works', 'how.title': 'Everything starts with scope',
+    'how.sub': 'Quantities entered once build the estimate, the schedule lines and the resource demand by themselves. Every change goes through a change request and starts again from scope.',
+    'flow.1': 'Scope', 'flow.1s': 'Bill of quantities split into work packages', 'flow.2': 'Estimate', 'flow.2s': 'Quantity × unit rate from the norm base',
+    'flow.3': 'Schedule', 'flow.3s': 'Same lines — enter only start and finish', 'flow.4': 'Resources', 'flow.4s': 'When and how many people, machines, materials',
+    'flow.5': 'Cash flow', 'flow.5s': 'Every month’s inflows and outflows', 'flow.6': 'Monthly act', 'flow.6s': 'Checks, approval, PDF to sign',
+    'flow.7': 'Dashboard', 'flow.7s': 'Plan vs actual in plain words and colour',
+    'dom.eyebrow': '7 domains', 'dom.title': 'All domains meet in the work package',
+    'dom.sub': 'The sections follow the PMBOK 8 performance domains, but the 40 processes never clutter the screen: only what you need to control the project stays.',
+    'd1.t': 'Scope', 'd1.p': 'Bill of quantities: building › package › work, with the quantity formula and Excel import.', 'd1.q': 'What are we building, and how much?',
+    'd2.t': 'Finance', 'd2.p': 'Estimate, contracts, acts, payments, cash flow, four currencies.', 'd2.q': 'What does it cost, what did we spend and pay?',
+    'd3.t': 'Schedule', 'd3.p': 'Gantt, critical path, baselines, late works.', 'd3.q': 'When, and in what order?',
+    'd4.t': 'Resources', 'd4.p': 'Demand, purchasing, warehouse, issues booked to packages, daily log.', 'd4.q': 'Who does it, and with what?',
+    'd5.t': 'Risks', 'd5.p': 'Risk register, response actions, AI suggestions approved by a human.', 'd5.q': 'What could get in the way?',
+    'd6.t': 'Stakeholders', 'd6.p': 'Who gets which report and when — with automatic recurring tasks.', 'd6.q': 'Who has influence, and what must they know?',
+    'd7.t': 'Governance', 'd7.p': 'Change requests, delegations, checklists, meetings, decisions.', 'd7.q': 'Who decides, and how do we control?',
+    'wp.t': 'Work package', 'wp.p': 'The hub of every domain: planned and actual cost are compared at the level of the same package.',
+    'sides.eyebrow': 'Developer & contractor', 'sides.title': 'Two sides, one project',
+    'sides.sub': 'Each side sees only its own field. When both use the platform, schedule, acts and tasks stay in sync.',
+    'sides.dev': 'Developer', 'sides.devp': 'Coordinates the contractors and controls the whole process.',
+    'sides.dev1': 'Every contractor’s schedule in one place', 'sides.dev2': 'Contract values, acts, payments', 'sides.dev3': 'Actual cash flow at project, program and portfolio level', 'sides.dev4': 'Contractors’ cost price stays hidden — only contract values',
+    'sides.con': 'Contractor', 'sides.conp': 'Runs purchasing, labour, cost price, schedule and the rest.',
+    'sides.con1': 'Own schedule active, others greyed out', 'sides.con2': 'Daily costs, warehouse, issues per package', 'sides.con3': 'Cost price and plan-vs-actual', 'sides.con4': 'Submits the act — the approved one is identical on both sides',
+    'sides.sync': 'Synchronization starts only with both sides’ consent — by invitation.',
+    'rh.eyebrow': 'Control rhythm', 'rh.title': 'Facts every day, deviations every week, the act every month',
+    'rh.sub': 'Control follows clear rules for quality, safety, cost and time.',
+    'rh.d': 'Every day', 'rh.dt': 'Daily log', 'rh.dp': 'The site engineer records work done, people, machines, weather, obstacles and photos — from a phone.',
+    'rh.w': 'Every week', 'rh.wt': 'Meeting with a ready agenda', 'rh.wp': 'Open items from inspections flow into the next agenda automatically; decisions become tasks.',
+    'rh.m': 'Every month', 'rh.mt': 'Act and forecast', 'rh.mp': 'Executed quantities are entered, checked and approved; finish, cost and cash-flow forecasts update.',
+    'rh.g': 'up to 5% — green', 'rh.y': '5–10% — yellow', 'rh.r': 'more — red',
+    'pl.eyebrow': 'Tiers', 'pl.title': 'From a small renovation to a development portfolio', 'pl.sub': 'Move up a tier any time — no data is lost.',
+    'pl.1': 'Tier 1', 'pl.1p': 'Free', 'pl.1f': 'Apartment and space renovations', 'pl.2': 'Tier 2', 'pl.2p': '≈ $55 / month', 'pl.2f': 'Small construction projects',
+    'pl.3': 'Tier 3', 'pl.3p': 'Full', 'pl.3f': 'Developers and construction companies', 'pl.best': 'For developers',
+    'pl.a': 'One project', 'pl.b': 'Scope, estimate, schedule — plan', 'pl.c': 'Actual costs and dates', 'pl.d': 'Purchasing and warehouse', 'pl.e': 'Monthly acts',
+    'pl.d2': 'Purchasing with one warehouse, issues per package', 'pl.e2': 'Automatic act with one approval', 'pl.f': 'Risks, stakeholders, registers, checklists',
+    'pl.g': 'Many projects, programs, portfolio', 'pl.h': 'Development and construction projects', 'pl.i': 'Acts: two checks + client approval', 'pl.j': 'Change requests and every document',
+    'fx.eyebrow': 'Built for construction in Armenia', 'fx.title': 'Designed around local practice',
+    'fx.1': 'languages for menus and printed forms (Armenian, Russian, English)', 'fx.2': 'currencies at the day’s rate, rollups in the base currency', 'fx.3': 'On site from a phone, from the first release', 'fx.4': 'Risk suggestions by project type and location',
+    'soon.title': 'Exact PM is coming soon', 'soon.text': 'The pilot is running on a real project right now. Public launch is planned for spring 2027.',
+    'soon.days': 'days', 'soon.hours': 'hours', 'soon.mins': 'minutes', 'soon.pilot': 'Pilot: Exact Management + Norma Construction',
+    'foot': 'Construction project management platform',
+  },
+};
+
+function setLang(l) {
+  const d = T[l] || T.hy;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i]').forEach((el) => {
+    const v = d[el.dataset.i];
+    if (v == null) return;
+    if (el.hasAttribute('data-html')) el.innerHTML = v; else el.textContent = v;
+  });
+  document.querySelectorAll('.lang button').forEach((b) => b.classList.toggle('on', b.dataset.l === l));
+  try { localStorage.setItem('exactpm-lang', l); } catch (_) {}
+}
+document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.l)));
+const pref = (() => { try { return localStorage.getItem('exactpm-lang'); } catch (_) { return null; } })();
+const nav = (navigator.language || 'hy').slice(0, 2);
+setLang(pref || (['hy', 'ru', 'en'].includes(nav) ? nav : 'hy'));
+
+function tick() {
+  const ms = Math.max(0, LAUNCH - new Date());
+  document.getElementById('cd-d').textContent = Math.floor(ms / 864e5);
+  document.getElementById('cd-h').textContent = Math.floor((ms % 864e5) / 36e5);
+  document.getElementById('cd-m').textContent = Math.floor((ms % 36e5) / 6e4);
+}
+tick();
+setInterval(tick, 30000);
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
