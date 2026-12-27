@@ -1,7 +1,7 @@
 import type { RouteObject } from 'react-router-dom';
-import { Placeholder } from '@/pages/Placeholder';
+import { ScopePage } from './ScopePage';
 
 /** Routes relative to /p/:projectId */
-export const projectRoutes: RouteObject[] = [{ path: 'scope', element: <Placeholder title="menu.scope" /> }];
+export const projectRoutes: RouteObject[] = [{ path: 'scope', element: <ScopePage /> }];
 /** Routes at organization level (outside a project), if any. */
 export const orgRoutes: RouteObject[] = [];
