@@ -1,7 +1,12 @@
 import type { RouteObject } from 'react-router-dom';
-import { Placeholder } from '@/pages/Placeholder';
+import { ChecklistFillPage } from './ChecklistFillPage';
+import { ChecklistsPage } from './ChecklistsPage';
+import { TemplatesPage } from './TemplatesPage';
 
 /** Routes relative to /p/:projectId */
-export const projectRoutes: RouteObject[] = [{ path: 'execution/checklists', element: <Placeholder title="menu.checklists" /> }];
-/** Routes at organization level (outside a project), if any. */
-export const orgRoutes: RouteObject[] = [];
+export const projectRoutes: RouteObject[] = [
+  { path: 'execution/checklists', element: <ChecklistsPage /> },
+  { path: 'execution/checklists/:id', element: <ChecklistFillPage /> },
+];
+/** Routes at organization level (outside a project). */
+export const orgRoutes: RouteObject[] = [{ path: 'checklist-templates', element: <TemplatesPage /> }];
