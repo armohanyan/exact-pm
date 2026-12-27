@@ -1,0 +1,26 @@
+{
+  "name": "exact-pm",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Exact PM — construction project management platform (PMBOK 8 performance domains)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @exact/api\" \"npm run dev -w @exact/web\"",
+    "build": "npm run build -w @exact/api && npm run build -w @exact/web",
+    "typecheck": "tsc -p packages/shared && tsc -p apps/api --noEmit && tsc -p apps/web --noEmit",
+    "test": "npm run test -w @exact/shared && npm run test -w @exact/api",
+    "db:push": "npm run db:push -w @exact/api",
+    "db:generate": "npm run db:generate -w @exact/api",
+    "seed": "npm run seed -w @exact/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
