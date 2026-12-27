@@ -6,6 +6,7 @@ import { addDays, monthEnd, parseISO } from '@exact/shared';
 import { Button, Card, Empty, ErrorBox, Loading, Money, PageHeader, Stat, cx } from '@/components/ui';
 import { useApi } from '@/lib/hooks';
 import { fmtDate, fmtMonth, fmtNum } from '@/lib/format';
+import { weekdayNames } from '@/lib/format';
 import { useProject } from '@/project/ProjectContext';
 import { DayEditor, WEATHER_ICON, type LogMeta } from './DayEditor';
 
@@ -62,7 +63,8 @@ export function DailyLogPage() {
   }, [month]);
   const weekdays = useMemo(() => {
     const loc = { hy: 'hy-AM', ru: 'ru-RU', en: 'en-GB' }[i18n.language as 'hy'] ?? 'en-GB';
-    return Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(loc, { weekday: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 1 + i))));
+    void loc;
+    return weekdayNames();
   }, [i18n.language]);
 
   const list = days.data ?? [];

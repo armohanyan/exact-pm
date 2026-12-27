@@ -37,10 +37,24 @@ export function fmtDateTime(d: string | null | undefined) {
   const x = new Date(d);
   return `${fmtDate(x.toISOString())} ${String(x.getHours()).padStart(2, '0')}:${String(x.getMinutes()).padStart(2, '0')}`;
 }
+/** Month & weekday names are built in, because browsers often ship without Armenian date data. */
+const MONTHS: Record<string, string[]> = {
+  hy: ['հնվ', 'փտր', 'մրտ', 'ապր', 'մյս', 'հնս', 'հլս', 'օգս', 'սեպ', 'հոկ', 'նոյ', 'դեկ'],
+  ru: ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+const WEEKDAYS: Record<string, string[]> = {
+  hy: ['Երկ', 'Երք', 'Չրք', 'Հնգ', 'Ուրբ', 'Շբթ', 'Կիր'],
+  ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+  en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+};
+const lang = () => (['hy', 'ru', 'en'].includes(i18n.language) ? i18n.language : 'en');
 export function fmtMonth(mk: string) {
   const [y, m] = mk.split('-').map(Number);
-  return new Intl.DateTimeFormat(intlLocale(), { month: 'short', year: 'numeric' }).format(new Date(Date.UTC(y, m - 1, 1)));
+  return `${MONTHS[lang()][m - 1]} ${y}`;
 }
+/** Monday-first short weekday names. */
+export const weekdayNames = () => WEEKDAYS[lang()];
 
 /** Վ-14 colours. */
 export const trafficClass: Record<Traffic, string> = {
