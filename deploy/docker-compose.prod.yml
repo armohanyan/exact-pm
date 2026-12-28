@@ -1,0 +1,42 @@
+# Production stack: the app (API + web in one container) and its own PostgreSQL.
+# Usage (from the repo root, with deploy/.env holding JWT_SECRET, POSTGRES_PASSWORD, APP_PORT, ...):
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env up -d --build
+#   docker compose -f deploy/docker-compose.prod.yml --env-file deploy/.env exec app node dist/seed.js   # demo data, once
+name: exact-pm
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: exact
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: exact_pm
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U exact -d exact_pm']
+      interval: 5s
+      retries: 20
+
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://exact:${POSTGRES_PASSWORD}@db:5432/exact_pm
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    ports:
+      - '${APP_BIND:-127.0.0.1}:${APP_PORT:-4100}:4000'
+    volumes:
+      - appdata:/data
+
+volumes:
+  pgdata:
+  appdata:

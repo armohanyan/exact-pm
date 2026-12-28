@@ -17,7 +17,7 @@ async function issueSession(app: FastifyInstance, reply: FastifyReply, u: UserRo
     path: '/',
     httpOnly: true,
     sameSite: 'lax',
-    secure: env.NODE_ENV === 'production',
+    secure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : env.NODE_ENV === 'production',
     maxAge: 14 * 24 * 3600,
   });
 }

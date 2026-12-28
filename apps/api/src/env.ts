@@ -12,6 +12,8 @@ const schema = z.object({
   DATA_DIR: z.string().default('./.data'),
   JWT_SECRET: z.string().min(16).default('dev-only-secret-change-me-please'),
   WEB_ORIGIN: z.string().default('http://localhost:5173'),
+  /** Send the session cookie only over HTTPS. Defaults to on in production; set to false only for a plain-HTTP deploy. */
+  COOKIE_SECURE: z.enum(['true', 'false']).optional(),
   /** Optional — enables AI risk suggestions with Claude (Ռս-2). Falls back to the built-in risk library. */
   ANTHROPIC_API_KEY: z.string().optional(),
   ANTHROPIC_MODEL: z.string().default('claude-sonnet-5-5'),
