@@ -89,7 +89,7 @@ export function DocumentsTab() {
   if (q.error) return <ErrorBox error={q.error} />;
   const docs = q.data ?? [];
   return (
-    <div className="grid gap-4 lg:grid-cols-[16rem_1fr]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[16rem_1fr]">
       <div className="lg:hidden">
         <Select value={type} onChange={(e) => setType(e.target.value)} options={OPTIONAL_DOC_TYPES.map((x) => ({ value: x, label: t(`docs.types.${x}`) }))} />
       </div>

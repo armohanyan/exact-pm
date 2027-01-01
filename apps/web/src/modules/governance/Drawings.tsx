@@ -61,7 +61,7 @@ export function DrawingsTab() {
       {items.length === 0 ? (
         <Card><Empty>{t('dwg.empty')}</Empty></Card>
       ) : (
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {items.map((d) => (
             <Card key={d.id} bodyClassName="p-4">
               <div className="flex items-start justify-between gap-2">
@@ -125,7 +125,7 @@ function AddDrawingModal({ onClose }: { onClose: () => void }) {
       }
     >
       <div className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('dwg.code')}><Input value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} placeholder="KR-07" /></Field>
           <Field label={t('dwg.discipline')}>
             <Select value={f.discipline} onChange={(e) => setF({ ...f, discipline: e.target.value })} options={DISCIPLINES.map((d) => ({ value: d, label: `${d} · ${t(`dwg.disciplines.${d}`)}` }))} />

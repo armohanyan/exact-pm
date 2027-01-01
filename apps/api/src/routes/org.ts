@@ -1,5 +1,4 @@
 import type { FastifyInstance } from 'fastify';
-import { hash } from '@node-rs/argon2';
 import { and, asc, desc, eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { CURRENCIES, LOCALES, hasFeature } from '@exact/shared';
@@ -7,6 +6,7 @@ import { db } from '../db/client';
 import { auditLog, fxRates, notifications, organizations, programs, users } from '../db/schema';
 import { requireUser } from '../lib/access';
 import { conflict, forbidden, HttpError, notFound, parse, zDate } from '../lib/http';
+import { hashPassword, PASSWORD_MAX, PASSWORD_MIN, revokeSessions } from '../lib/session';
 import { publicUser } from './auth';
 
 export default async function orgRoutes(app: FastifyInstance) {
@@ -37,10 +37,10 @@ export default async function orgRoutes(app: FastifyInstance) {
     if (!u.isOrgAdmin) throw forbidden('org_admin_only');
     const body = parse(
       z.object({
-        email: z.string().trim().email(),
-        name: z.string().trim().min(2),
-        title: z.string().trim().nullish(),
-        password: z.string().min(8),
+        email: z.string().trim().toLowerCase().email().max(254),
+        name: z.string().trim().min(2).max(200),
+        title: z.string().trim().max(200).nullish(),
+        password: z.string().min(PASSWORD_MIN).max(PASSWORD_MAX),
         locale: z.enum(LOCALES).default('hy'),
         isOrgAdmin: z.boolean().default(false),
       }),
@@ -49,7 +49,7 @@ export default async function orgRoutes(app: FastifyInstance) {
     const [exists] = await db.select({ id: users.id }).from(users).where(sql`lower(${users.email}) = lower(${body.email})`);
     if (exists) throw conflict('email_taken');
     const { password, ...rest } = body;
-    const [nu] = await db.insert(users).values({ ...rest, orgId: u.orgId, passwordHash: await hash(password) }).returning();
+    const [nu] = await db.insert(users).values({ ...rest, orgId: u.orgId, passwordHash: await hashPassword(password) }).returning();
     return publicUser(nu);
   });
 
@@ -57,14 +57,23 @@ export default async function orgRoutes(app: FastifyInstance) {
     const u = requireUser(req);
     if (!u.isOrgAdmin) throw forbidden('org_admin_only');
     const { id } = req.params as { id: string };
-    const body = parse(z.object({ name: z.string().trim().min(2), title: z.string().trim().nullish(), isOrgAdmin: z.boolean(), password: z.string().min(8) }).partial(), req.body);
+    const body = parse(
+      z.object({ name: z.string().trim().min(2).max(200), title: z.string().trim().max(200).nullish(), isOrgAdmin: z.boolean(), password: z.string().min(PASSWORD_MIN).max(PASSWORD_MAX) }).partial(),
+      req.body,
+    );
+    if (id === u.id && body.isOrgAdmin === false) throw forbidden('cannot_demote_self');
     const { password, ...rest } = body;
-    const [nu] = await db
+    const [before] = await db.select({ isOrgAdmin: users.isOrgAdmin }).from(users).where(and(eq(users.id, id), eq(users.orgId, u.orgId)));
+    if (!before) throw notFound();
+    let [nu] = await db
       .update(users)
-      .set({ ...rest, ...(password ? { passwordHash: await hash(password) } : {}) })
+      .set({ ...rest, ...(password ? { passwordHash: await hashPassword(password) } : {}) })
       .where(and(eq(users.id, id), eq(users.orgId, u.orgId)))
       .returning();
     if (!nu) throw notFound();
+    // A reset password or removed admin rights must not live on in old sessions.
+    if (password || (before.isOrgAdmin && nu.isOrgAdmin === false)) nu = (await revokeSessions(nu.id)) ?? nu;
+    await db.insert(auditLog).values({ orgId: u.orgId, userId: u.id, entity: 'user', entityId: nu.id, action: 'update', data: { ...rest, passwordReset: !!password } as never });
     return publicUser(nu);
   });
 

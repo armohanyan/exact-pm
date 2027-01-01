@@ -207,7 +207,7 @@ function ContractModal({ contract, onClose }: { contract: Contract | null; onClo
         </>
       }
     >
-      <div className="grid gap-3 sm:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
         <Field label={t('contracts.no')} className="sm:col-span-2">
           <Input value={f.no} onChange={(e) => set('no', e.target.value)} />
         </Field>
@@ -277,7 +277,7 @@ function ContractModal({ contract, onClose }: { contract: Contract | null; onClo
       <div className="mt-4">
         <div className="mb-1 text-xs font-medium text-slate-600">{t('contracts.packages')}</div>
         <p className="mb-2 text-xs text-slate-400">{f.packageIds.length === 0 && t('contracts.allPackages')}</p>
-        <div className="grid gap-1 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
           {(st.data?.packages ?? []).map((pk) => (
             <Checkbox key={pk.id} checked={f.packageIds.includes(pk.id)} onChange={() => toggle(pk.id)} label={`${pk.code} · ${pk.name}`} />
           ))}

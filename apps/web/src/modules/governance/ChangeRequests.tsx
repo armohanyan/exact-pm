@@ -7,7 +7,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Check, Info, Plus, Send, Trash2, X } from 'lucide-react';
 import { CR_TYPES, UNITS, type CrType } from '@exact/shared';
-import { Badge, Button, Card, Empty, ErrorBox, Field, Input, Loading, Modal, Money, Select, StatusBadge, Textarea, type Tone } from '@/components/ui';
+import { Badge, Button, Card, Empty, ErrorBox, Field, Input, Loading, Modal, Money, Select, Textarea, type Tone } from '@/components/ui';
 import { api } from '@/lib/api';
 import { useAction, useApi } from '@/lib/hooks';
 import { fmtDate, fmtDateTime, fmtNum } from '@/lib/format';
@@ -203,7 +203,7 @@ function BoqLinePicker({ scope, value, onChange }: { scope: ScopeLines; value: s
   const s = qText.trim().toLowerCase();
   const list = scope.items.filter((i) => i.id === value || !s || `${i.code} ${i.name} ${pk.get(i.packageId) ?? ''}`.toLowerCase().includes(s)).slice(0, 300);
   return (
-    <div className="grid gap-1.5 sm:grid-cols-[10rem_1fr]">
+    <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[10rem_1fr]">
       <Input placeholder={t('cr.searchLine')} value={qText} onChange={(e) => setQ(e.target.value)} />
       <Select
         value={value}
@@ -290,7 +290,7 @@ export function CrFormModal({ onClose, onSaved, initial }: { onClose: () => void
         <Loading />
       ) : (
         <div className="space-y-4">
-          <div className="grid gap-3 sm:grid-cols-[1fr_14rem]">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_14rem]">
             <Field label={t('cr.titleField')}><Input value={title} onChange={(e) => setTitle(e.target.value)} /></Field>
             <Field label={t('cr.type')}>
               <Select value={type} onChange={(e) => setType(e.target.value as CrType)} options={CR_TYPES.map((x) => ({ value: x, label: t(`crTypes.${x}`) }))} />
@@ -313,7 +313,7 @@ export function CrFormModal({ onClose, onSaved, initial }: { onClose: () => void
                       </button>
                     </div>
                     {l.kind === 'existing' ? (
-                      <div className="grid gap-2 sm:grid-cols-[1fr_9rem]">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_9rem]">
                         <Field label={t('cr.boqLine')}>
                           <BoqLinePicker scope={scope} value={l.boqItemId} onChange={(id) => upd(l.key, { boqItemId: id, newQty: l.newQty || String(itemById.get(id)?.qty ?? '') })} />
                         </Field>
@@ -322,7 +322,7 @@ export function CrFormModal({ onClose, onSaved, initial }: { onClose: () => void
                         </Field>
                       </div>
                     ) : (
-                      <div className="grid gap-2 sm:grid-cols-6">
+                      <div className="grid grid-cols-1 gap-2 sm:grid-cols-6">
                         <Field label={tc('common.package')} className="sm:col-span-2">
                           <Select value={l.packageId} onChange={(e) => upd(l.key, { packageId: e.target.value })} placeholder={tc('common.select')} options={scope.packages.map((x) => ({ value: x.id, label: `${x.code} ${x.name}` }))} />
                         </Field>
@@ -451,7 +451,7 @@ export function ChangeRequestDetail() {
           </>
         }
       >
-        <dl className="grid gap-3 text-sm sm:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
           <div className="sm:col-span-3">
             <dt className="text-xs text-slate-500">{t('cr.reason')}</dt>
             <dd className="whitespace-pre-wrap">{cr.reason || '—'}</dd>

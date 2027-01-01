@@ -100,7 +100,12 @@ export async function estimateView(ctx: ProjectCtx) {
     actual: actuals
       ? (() => {
           const t = { labor: 0, material: 0, machine: 0 };
-          for (const p of pk) if (p.actual) (t.labor += p.actual.labor), (t.material += p.actual.material), (t.machine += p.actual.machine);
+          for (const p of pk) {
+            if (!p.actual) continue;
+            t.labor += p.actual.labor;
+            t.material += p.actual.material;
+            t.machine += p.actual.machine;
+          }
           return { labor: round2(t.labor), material: round2(t.material), machine: round2(t.machine), total: round2(t.labor + t.material + t.machine) };
         })()
       : null,

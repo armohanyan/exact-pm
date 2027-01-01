@@ -140,12 +140,12 @@ function NewMeetingModal({ onClose }: { onClose: () => void }) {
         </>
       }
     >
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <div className="space-y-3">
           <Field label={t('common.name')}>
             <Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} placeholder={t('meetings.kinds.weekly')} />
           </Field>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label={t('meetings.kind')}>
               <Select value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value })} options={MEETING_KINDS.map((k) => ({ value: k, label: t(`meetings.kinds.${k}`) }))} />
             </Field>

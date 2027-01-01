@@ -58,7 +58,7 @@ export function StakeholdersPage() {
   return (
     <>
       <PageHeader title={t('title')} subtitle={t('subtitle')} actions={canEdit && <Button icon={<Plus className="size-4" />} onClick={() => setEditing('new')}>{t('add')}</Button>} />
-      <div className="grid gap-4 xl:grid-cols-[24rem_1fr]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[24rem_1fr]">
         <Card title={t('grid')} bodyClassName="p-3">
           <Grid list={list} />
         </Card>
@@ -84,7 +84,7 @@ export function StakeholdersPage() {
                 )
               }
             >
-              <div className="grid gap-2 text-sm sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
                 {s.organization && <div className="flex items-center gap-1.5 text-slate-600"><Building2 className="size-3.5 text-slate-400" />{s.organization}</div>}
                 {s.contact && <div className="flex items-center gap-1.5 text-slate-600"><Phone className="size-3.5 text-slate-400" />{s.contact}</div>}
                 {s.relationship && (
@@ -141,7 +141,7 @@ export function StakeholdersPage() {
 function Grid({ list }: { list: Stakeholder[] }) {
   const { t } = useTranslation('stakeholders');
   const quad = (key: 'manage' | 'satisfy' | 'inform' | 'monitor', cls: string, filter: (s: Stakeholder) => boolean) => (
-    <div className={cx('min-h-32 rounded-lg p-2', cls)}>
+    <div className={cx('min-h-32 min-w-0 rounded-lg p-2', cls)}>
       <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide opacity-70">{t(`quadrants.${key}`)}</div>
       <div className="flex flex-wrap gap-1">
         {list.filter(filter).sort((a, b) => b.influence + b.interest - (a.influence + a.interest)).map((s) => (
@@ -159,7 +159,7 @@ function Grid({ list }: { list: Stakeholder[] }) {
       <div className="flex items-center">
         <span className="-rotate-180 text-[10px] font-medium uppercase tracking-wide text-slate-400 [writing-mode:vertical-rl]">{t('influence')} →</span>
       </div>
-      <div className="flex-1">
+      <div className="min-w-0 flex-1">
         <div className="grid grid-cols-2 gap-1.5">
           {quad('satisfy', 'bg-amber-50 text-amber-900', (s) => hiInf(s) && !hiInt(s))}
           {quad('manage', 'bg-rose-50 text-rose-900', (s) => hiInf(s) && hiInt(s))}
@@ -214,7 +214,7 @@ function StakeholderModal({ sh, onClose }: { sh: Stakeholder | null; onClose: ()
     >
       <div className="space-y-3">
         <Field label={t('name')}><Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('type')}>
             <Select
               value={f.type}
@@ -224,12 +224,12 @@ function StakeholderModal({ sh, onClose }: { sh: Stakeholder | null; onClose: ()
           </Field>
           {f.type === '__custom' && <Field label={t('customTypeName')}><Input value={f.customType} onChange={(e) => setF({ ...f, customType: e.target.value })} /></Field>}
         </div>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('organization')}><Input value={f.organization} onChange={(e) => setF({ ...f, organization: e.target.value })} /></Field>
           <Field label={t('contact')}><Input value={f.contact} onChange={(e) => setF({ ...f, contact: e.target.value })} /></Field>
         </div>
         <Field label={t('relationship')} hint={t('relationshipHint')}><Textarea rows={2} value={f.relationship} onChange={(e) => setF({ ...f, relationship: e.target.value })} /></Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('influence')}><Select value={f.influence} onChange={(e) => setF({ ...f, influence: e.target.value })} options={scale} /></Field>
           <Field label={t('interest')}><Select value={f.interest} onChange={(e) => setF({ ...f, interest: e.target.value })} options={scale} /></Field>
         </div>
@@ -265,7 +265,7 @@ function ReportModal({ sh, report, onClose }: { sh: Stakeholder; report: Report 
     >
       <div className="space-y-3">
         <Field label={t('reportTitle')}><Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('frequency')}>
             <Select value={f.frequency} onChange={(e) => setF({ ...f, frequency: e.target.value })} options={FREQS.map((x) => ({ value: x, label: t(`frequencies.${x}`) }))} />
           </Field>

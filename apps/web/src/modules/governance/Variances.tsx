@@ -108,7 +108,7 @@ function VarianceModal({ onClose }: { onClose: () => void }) {
       }
     >
       <div className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label={t('var.period')}><Input type="month" value={f.period} onChange={(e) => setF({ ...f, period: e.target.value })} /></Field>
           <Field label={t('var.metric')}>
             <Select value={f.metric} onChange={(e) => setF({ ...f, metric: e.target.value })} options={(['cost', 'schedule'] as const).map((m) => ({ value: m, label: t(`var.metrics.${m}`) }))} />

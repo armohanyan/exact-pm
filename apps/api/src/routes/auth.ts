@@ -1,26 +1,15 @@
-import type { FastifyInstance, FastifyReply } from 'fastify';
-import { hash, verify } from '@node-rs/argon2';
+import type { FastifyInstance } from 'fastify';
 import { eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { LOCALES } from '@exact/shared';
 import { db } from '../db/client';
 import { organizations, projectMembers, projectParties, users } from '../db/schema';
-import { env } from '../env';
 import { requireUser } from '../lib/access';
 import { badRequest, conflict, HttpError, parse } from '../lib/http';
+import { checkPassword, clearSession, hashPassword, issueSession, PASSWORD_MAX, PASSWORD_MIN, revokeSessions, type UserRow } from '../lib/session';
 
-type UserRow = typeof users.$inferSelect;
-
-async function issueSession(app: FastifyInstance, reply: FastifyReply, u: UserRow) {
-  const token = app.jwt.sign({ sub: u.id, org: u.orgId, adm: u.isOrgAdmin, name: u.name, loc: u.locale }, { expiresIn: '14d' });
-  reply.setCookie('token', token, {
-    path: '/',
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : env.NODE_ENV === 'production',
-    maxAge: 14 * 24 * 3600,
-  });
-}
+const zEmail = z.string().trim().toLowerCase().email().max(254);
+const zNewPassword = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
 
 export const publicUser = (u: UserRow) => ({
   id: u.id,
@@ -43,8 +32,8 @@ export default async function authRoutes(app: FastifyInstance) {
       z.object({
         orgName: z.string().trim().min(2).max(200),
         name: z.string().trim().min(2).max(200),
-        email: z.string().trim().email(),
-        password: z.string().min(8).max(200),
+        email: zEmail,
+        password: zNewPassword,
         locale: z.enum(LOCALES).default('hy'),
       }),
       req.body,
@@ -54,22 +43,31 @@ export default async function authRoutes(app: FastifyInstance) {
     const [org] = await db.insert(organizations).values({ name: body.orgName, plan: 1 }).returning();
     const [u] = await db
       .insert(users)
-      .values({ orgId: org.id, email: body.email, name: body.name, locale: body.locale, isOrgAdmin: true, passwordHash: await hash(body.password) })
+      .values({ orgId: org.id, email: body.email, name: body.name, locale: body.locale, isOrgAdmin: true, passwordHash: await hashPassword(body.password) })
       .returning();
     await issueSession(app, reply, u);
     return { user: publicUser(u) };
   });
 
   app.post('/auth/login', limited, async (req, reply) => {
-    const body = parse(z.object({ email: z.string().trim().email(), password: z.string().min(1) }), req.body);
+    const body = parse(z.object({ email: zEmail, password: z.string().min(1).max(PASSWORD_MAX) }), req.body);
     const [u] = await db.select().from(users).where(sql`lower(${users.email}) = lower(${body.email})`);
-    if (!u || !(await verify(u.passwordHash, body.password))) throw new HttpError(401, 'invalid_credentials');
+    // Same work and same answer for an unknown email and a wrong password (no account enumeration).
+    if (!(await checkPassword(u?.passwordHash, body.password)) || !u) throw new HttpError(401, 'invalid_credentials');
     await issueSession(app, reply, u);
     return { user: publicUser(u) };
   });
 
   app.post('/auth/logout', async (_req, reply) => {
-    reply.clearCookie('token', { path: '/' });
+    clearSession(reply);
+    return { ok: true };
+  });
+
+  /** Sign out on every device: revokes all sessions of the current user. */
+  app.post('/auth/logout-all', async (req, reply) => {
+    const au = requireUser(req);
+    await revokeSessions(au.id);
+    clearSession(reply);
     return { ok: true };
   });
 
@@ -81,25 +79,34 @@ export default async function authRoutes(app: FastifyInstance) {
     return { user: publicUser(u), org };
   });
 
-  app.patch('/auth/me', async (req, reply) => {
+  app.patch('/auth/me', { config: { rateLimit: { max: 30, timeWindow: '1 minute' } } }, async (req, reply) => {
     const au = requireUser(req);
     const body = parse(
       z.object({
-        name: z.string().trim().min(2).optional(),
-        title: z.string().trim().nullish(),
-        phone: z.string().trim().nullish(),
+        name: z.string().trim().min(2).max(200).optional(),
+        title: z.string().trim().max(200).nullish(),
+        phone: z.string().trim().max(50).nullish(),
         locale: z.enum(LOCALES).optional(),
         primaryProjectId: z.string().uuid().nullish(),
-        password: z.string().min(8).optional(),
+        password: zNewPassword.optional(),
+        /** Required together with `password`. */
+        currentPassword: z.string().max(PASSWORD_MAX).optional(),
       }),
       req.body,
     );
-    const { password, ...rest } = body;
-    const [u] = await db
+    const { password, currentPassword, ...rest } = body;
+    if (password) {
+      const [cur] = await db.select({ passwordHash: users.passwordHash }).from(users).where(eq(users.id, au.id));
+      if (!currentPassword || !(await checkPassword(cur?.passwordHash, currentPassword))) throw badRequest('wrong_current_password');
+    }
+    let [u] = await db
       .update(users)
-      .set({ ...rest, ...(password ? { passwordHash: await hash(password) } : {}) })
+      .set({ ...rest, ...(password ? { passwordHash: await hashPassword(password) } : {}) })
       .where(eq(users.id, au.id))
       .returning();
+    if (!u) throw new HttpError(401, 'unauthorized');
+    // A new password signs out every other device; this one gets a fresh session.
+    if (password) u = (await revokeSessions(au.id)) ?? u;
     await issueSession(app, reply, u);
     return { user: publicUser(u) };
   });
@@ -108,9 +115,9 @@ export default async function authRoutes(app: FastifyInstance) {
    * Accept a party invitation (Կղ-9): the contractor's organization joins the developer's project,
    * after which schedule, acts and tasks are synchronized.
    */
-  app.post('/auth/accept-invite', async (req) => {
+  app.post('/auth/accept-invite', limited, async (req) => {
     const au = requireUser(req);
-    const { token } = parse(z.object({ token: z.string().min(10) }), req.body);
+    const { token } = parse(z.object({ token: z.string().regex(/^[0-9a-f]{48}$/) }), req.body);
     const [party] = await db.select().from(projectParties).where(eq(projectParties.inviteToken, token));
     if (!party) throw badRequest('invalid_invite');
     await db.update(projectParties).set({ orgId: au.orgId, inviteStatus: 'accepted', inviteToken: null }).where(eq(projectParties.id, party.id));

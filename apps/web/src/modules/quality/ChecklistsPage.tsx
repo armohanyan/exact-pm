@@ -310,7 +310,7 @@ function NewChecklistModal({ kind, onClose }: { kind: 'quality' | 'safety'; onCl
             />
           </Field>
         )}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('common.floor')}>
             <Input value={floor} onChange={(e) => setFloor(e.target.value)} />
           </Field>
@@ -379,7 +379,7 @@ export function IncidentModal({ onClose }: { onClose: () => void }) {
           <Field label={t('incidentForm.what')}>
             <Input value={f.title} onChange={set('title')} />
           </Field>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label={t('common.date')}>
               <Input type="date" value={f.date} onChange={set('date')} />
             </Field>

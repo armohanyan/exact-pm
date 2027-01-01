@@ -9,7 +9,7 @@ import { useApi } from '@/lib/hooks';
 import { fmtDate, fmtNum } from '@/lib/format';
 import { useProject } from '@/project/ProjectContext';
 import type { Meta, OrderDetail, OrderListRow, Warning } from './types';
-import { useModAction } from './useModAction';
+import { useModAction } from '@/lib/hooks';
 
 export function WarningList({ warnings, meta }: { warnings: Warning[]; meta?: Meta }) {
   const { t } = useTranslation('resources');
@@ -175,7 +175,7 @@ function NewOrderModal({ meta, onClose, onCreated }: { meta: Meta; onClose: () =
       }
     >
       <div className="space-y-4">
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('po.supplier')}>
             <Input list="po-suppliers" value={supplier} onChange={(e) => setSupplier(e.target.value)} />
             <datalist id="po-suppliers">{meta.suppliers.map((s) => <option key={s} value={s} />)}</datalist>
@@ -307,10 +307,11 @@ function OrderModal({ id, meta, onClose }: { id: string; meta: Meta; onClose: ()
             </div>
           )}
           {receiving && <ReceiveForm order={o} meta={meta} onDone={() => setReceiving(false)} />}
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <div>
               <h4 className="mb-1 text-xs font-semibold uppercase text-slate-500">{t('po.receipts')}</h4>
               {o.receipts.length === 0 ? <div className="text-sm text-slate-400">—</div> : (
+                <div className="tbl-wrap">
                 <table className="tbl">
                   <tbody>
                     {o.receipts.map((r) => (
@@ -323,11 +324,13 @@ function OrderModal({ id, meta, onClose }: { id: string; meta: Meta; onClose: ()
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
             <div>
               <h4 className="mb-1 text-xs font-semibold uppercase text-slate-500">{t('po.invoices')}</h4>
               {o.invoices.length === 0 ? <div className="text-sm text-slate-400">—</div> : (
+                <div className="tbl-wrap">
                 <table className="tbl">
                   <tbody>
                     {o.invoices.map((i) => (
@@ -340,6 +343,7 @@ function OrderModal({ id, meta, onClose }: { id: string; meta: Meta; onClose: ()
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
           </div>
@@ -363,7 +367,7 @@ function ReceiveForm({ order, meta, onDone }: { order: OrderDetail; meta: Meta; 
   return (
     <div className="rounded-lg p-3 ring-1 ring-brand-200">
       <h4 className="mb-2 flex items-center gap-1.5 text-sm font-semibold"><PackagePlus className="size-4" /> {t('po.receiveTitle')}</h4>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <Field label={t('po.warehouse')}>
           <Select value={warehouseId} onChange={(e) => setWarehouseId(e.target.value)} options={meta.warehouses.map((w) => ({ value: w.id, label: w.name }))} />
         </Field>

@@ -10,7 +10,7 @@ import { fmtDate, fmtNum } from '@/lib/format';
 import { useProject } from '@/project/ProjectContext';
 import { WarningList } from './PurchasingTab';
 import type { Meta, MoveRow, StockRow, Warning } from './types';
-import { useModAction } from './useModAction';
+import { useModAction } from '@/lib/hooks';
 
 export function WarehouseTab({ meta }: { meta: Meta }) {
   const { t } = useTranslation('resources');
@@ -263,7 +263,7 @@ function IssueModal({ meta, defaultWh, stock, onClose }: { meta: Meta; defaultWh
           <Field label={t('wh.material')} hint={bal ? t('wh.availableHint', { qty: fmtNum(bal.available), unit: t(`common:units.${bal.unit}`, { defaultValue: bal.unit }) }) : undefined}>
             <Select value={materialId} onChange={(e) => setMaterialId(e.target.value)} placeholder={t('common:common.select')} options={inWh.map((s) => ({ value: s.materialId, label: `${s.materialName} (${fmtNum(s.available)})` }))} />
           </Field>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label={t('common:common.qty')} error={bal && Number(qty) > bal.available ? t('errors.insufficient_stock', { available: fmtNum(bal.available), requested: qty }) : undefined}>
               <Input type="number" step="any" min="0" inputMode="decimal" value={qty} onChange={(e) => setQty(e.target.value)} />
             </Field>
@@ -322,7 +322,7 @@ function WriteOffModal({ meta, onClose }: { meta: Meta; onClose: () => void }) {
         <Field label={t('wh.boqLine')}>
           <Select value={boqItemId} onChange={(e) => setBoqItemId(e.target.value)} placeholder={t('common:common.select')} options={meta.items.filter((i) => i.rateId && own.has(i.packageId)).map((i) => ({ value: i.id, label: `${i.code} ${i.name}` }))} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('common:common.date')}>
             <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </Field>

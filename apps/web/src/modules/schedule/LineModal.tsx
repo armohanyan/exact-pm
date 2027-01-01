@@ -9,7 +9,7 @@ import { fmtDate, fmtNum } from '@/lib/format';
 import { useProject } from '@/project/ProjectContext';
 import { DateInput } from './Gantt';
 import type { Row, ScheduleView, Segment } from './types';
-import { useModAction } from './useModAction';
+import { useModAction } from '@/lib/hooks';
 
 interface Part {
   label: string;
@@ -204,7 +204,7 @@ export function LineModal({ row, view, onClose }: { row: Row; view: ScheduleView
         {/* dependencies (Ժ-6) */}
         <section>
           <h4 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-slate-700"><Link2 className="size-4" /> {t('line.deps')}</h4>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {[
               [t('line.predecessors'), preds, (d: (typeof preds)[number]) => d.fromId] as const,
               [t('line.successors'), succs, (d: (typeof preds)[number]) => d.toId] as const,
@@ -228,7 +228,7 @@ export function LineModal({ row, view, onClose }: { row: Row; view: ScheduleView
             ))}
           </div>
           {editable && (
-            <div className="mt-3 grid gap-2 sm:grid-cols-[1fr_auto_90px_auto]">
+            <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_90px_auto]">
               <Select
                 value={depFrom}
                 onChange={(e) => setDepFrom(e.target.value)}

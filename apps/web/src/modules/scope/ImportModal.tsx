@@ -163,6 +163,7 @@ export function ImportModal({ onClose }: { onClose: () => void }) {
                         ))}
                       </span>
                     </div>
+                    <div className="overflow-x-auto">
                     <table className="w-full">
                       <thead>
                         <tr className="text-slate-500">
@@ -187,6 +188,7 @@ export function ImportModal({ onClose }: { onClose: () => void }) {
                         ))}
                       </tbody>
                     </table>
+                    </div>
                   </div>
                 ))}
                 {preview.materialConflicts.map((m, i) => (

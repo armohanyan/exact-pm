@@ -198,7 +198,7 @@ function RateModal({ rate, projects, onClose }: { rate: Rate | null; projects: P
       }
     >
       {rate && <p className="mb-3 rounded-lg bg-slate-50 p-2 text-xs text-slate-500">{t('rate.frozenHint')}</p>}
-      <div className="grid gap-3 sm:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
         <Field label={t('cols.code')} className="sm:col-span-2">
           <Input value={f.code} onChange={(e) => set('code', e.target.value)} />
         </Field>
@@ -360,7 +360,7 @@ function MaterialModal({ material, onClose }: { material: Material | null; onClo
         </>
       }
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label={t('cols.code')}>
           <Input value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} />
         </Field>

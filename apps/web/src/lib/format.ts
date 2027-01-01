@@ -65,3 +65,6 @@ export const trafficClass: Record<Traffic, string> = {
 export const trafficDot: Record<Traffic, string> = { green: 'bg-emerald-500', yellow: 'bg-amber-500', red: 'bg-rose-500' };
 
 export const today = () => new Date().toISOString().slice(0, 10);
+
+/** Keep a ratio inside 0..1 (progress bars, percentages). */
+export const clamp01 = (n: number) => (Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : 0);

@@ -20,6 +20,7 @@ export function OrgSettingsPage() {
   const [nu, setNu] = useState({ name: '', email: '', title: '', password: '', isOrgAdmin: false });
   const [rate, setRate] = useState({ date: today(), currency: 'USD', rate: '' });
   const [pwd, setPwd] = useState('');
+  const [curPwd, setCurPwd] = useState('');
   const setPlan = useAction((plan: number) => api.patch('/org', { plan }), { invalidate: ['/'], onSuccess: () => void refresh() });
   const setBase = useAction((baseCurrency: string) => api.patch('/org', { baseCurrency }), { onSuccess: () => void refresh() });
   const addUser = useAction(() => api.post('/org/users', nu), {
@@ -30,13 +31,19 @@ export function OrgSettingsPage() {
     },
   });
   const addRate = useAction(() => api.post('/fx-rates', { ...rate, rate: Number(rate.rate) }), { invalidate: ['/fx-rates'], onSuccess: () => setRate({ ...rate, rate: '' }) });
-  const changePwd = useAction(() => api.patch('/auth/me', { password: pwd }), { success: '✓', onSuccess: () => setPwd('') });
+  const changePwd = useAction(() => api.patch('/auth/me', { password: pwd, currentPassword: curPwd }), {
+    success: '✓',
+    onSuccess: () => {
+      setPwd('');
+      setCurPwd('');
+    },
+  });
   if (!org) return <Loading />;
   return (
     <>
       <PageHeader title={`${t('org.title')} · ${org.name}`} />
       <Card title={t('org.plan')} actions={<span className="text-xs text-slate-400">{t('org.planHint')}</span>}>
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {[1, 2, 3].map((n) => (
             <div key={n} className={cx('flex flex-col rounded-xl p-4 ring-1', org.plan === n ? 'bg-brand-50 ring-brand-400' : 'bg-white ring-slate-200')}>
               <div className="font-semibold text-slate-900">{t(`common:plan.${n}`)}</div>
@@ -62,7 +69,7 @@ export function OrgSettingsPage() {
         </div>
       </Card>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card
           title={t('org.users')}
           actions={
@@ -74,6 +81,7 @@ export function OrgSettingsPage() {
           }
           bodyClassName="p-0"
         >
+          <div className="tbl-wrap">
           <table className="tbl">
             <tbody>
               {users.data?.map((u) => (
@@ -88,6 +96,7 @@ export function OrgSettingsPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </Card>
         <div className="space-y-4">
           <Card title={t('org.fx')} bodyClassName="p-0">
@@ -115,6 +124,7 @@ export function OrgSettingsPage() {
           </Card>
           {(org.plan ?? 1) >= 3 && (
             <Card title={t('org.programs')} bodyClassName="p-0">
+              <div className="tbl-wrap">
               <table className="tbl">
                 <tbody>
                   {programs.data?.map((p) => (
@@ -125,14 +135,18 @@ export function OrgSettingsPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             </Card>
           )}
           <Card title={t('org.profile')}>
-            <div className="flex items-end gap-2">
-              <Field label={t('org.newPassword')} className="flex-1">
-                <Input type="password" value={pwd} onChange={(e) => setPwd(e.target.value)} minLength={8} />
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+              <Field label={t('org.currentPassword')} className="flex-1">
+                <Input type="password" autoComplete="current-password" value={curPwd} onChange={(e) => setCurPwd(e.target.value)} />
               </Field>
-              <Button disabled={pwd.length < 8} loading={changePwd.isPending} onClick={() => changePwd.mutate()}>
+              <Field label={t('org.newPassword')} hint={t('org.passwordHint')} className="flex-1">
+                <Input type="password" autoComplete="new-password" value={pwd} onChange={(e) => setPwd(e.target.value)} minLength={8} />
+              </Field>
+              <Button disabled={pwd.length < 8 || !curPwd} loading={changePwd.isPending} onClick={() => changePwd.mutate()}>
                 {t('common:actions.save')}
               </Button>
             </div>

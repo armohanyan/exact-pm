@@ -35,7 +35,7 @@ export default {
       },
       choose: 'Ընտրել', current: 'Ընթացիկ', users: 'Աշխատակիցներ', addUser: 'Ավելացնել աշխատակից', admin: 'Կառավարիչ',
       programs: 'Ծրագրեր', fx: 'Փոխարժեքներ (դրամ 1 միավորի դիմաց)', addRate: 'Ավելացնել փոխարժեք', rate: 'Փոխարժեք', baseCurrency: 'Հիմնական արժույթ',
-      title2: 'Պաշտոն', password: 'Ժամանակավոր գաղտնաբառ', profile: 'Իմ պրոֆիլը', newPassword: 'Նոր գաղտնաբառ',
+      title2: 'Պաշտոն', password: 'Ժամանակավոր գաղտնաբառ', profile: 'Իմ պրոֆիլը', newPassword: 'Նոր գաղտնաբառ', currentPassword: 'Ընթացիկ գաղտնաբառ', passwordHint: 'Առնվազն 8 նիշ։ Մյուս սարքերից դուրս կգաք։',
     },
   },
   ru: {
@@ -71,7 +71,7 @@ export default {
       },
       choose: 'Выбрать', current: 'Текущий', users: 'Сотрудники', addUser: 'Добавить сотрудника', admin: 'Администратор', programs: 'Программы',
       fx: 'Курсы валют (драм за единицу)', addRate: 'Добавить курс', rate: 'Курс', baseCurrency: 'Основная валюта', title2: 'Должность',
-      password: 'Временный пароль', profile: 'Мой профиль', newPassword: 'Новый пароль',
+      password: 'Временный пароль', profile: 'Мой профиль', newPassword: 'Новый пароль', currentPassword: 'Текущий пароль', passwordHint: 'Не менее 8 символов. Остальные устройства выйдут из системы.',
     },
   },
   en: {
@@ -107,7 +107,7 @@ export default {
       },
       choose: 'Choose', current: 'Current', users: 'Employees', addUser: 'Add employee', admin: 'Admin', programs: 'Programs',
       fx: 'Exchange rates (AMD per unit)', addRate: 'Add rate', rate: 'Rate', baseCurrency: 'Base currency', title2: 'Job title',
-      password: 'Temporary password', profile: 'My profile', newPassword: 'New password',
+      password: 'Temporary password', profile: 'My profile', newPassword: 'New password', currentPassword: 'Current password', passwordHint: 'At least 8 characters. Other devices will be signed out.',
     },
   },
 };

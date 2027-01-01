@@ -126,7 +126,7 @@ function DelegationModal({ onClose }: { onClose: () => void }) {
         <Field label={t('del.scope')}>
           <Select value={f.scope} onChange={(e) => setF({ ...f, scope: e.target.value })} options={(['change_request', 'act_approve'] as const).map((s) => ({ value: s, label: t(`del.scopes.${s}`) }))} />
         </Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('del.validUntil')}>
             <Input type="date" value={f.validUntil} onChange={(e) => setF({ ...f, validUntil: e.target.value })} />
           </Field>

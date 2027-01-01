@@ -10,7 +10,7 @@ import { fmtDate, fmtNum } from '@/lib/format';
 import { useProject } from '@/project/ProjectContext';
 import { WarningList } from './PurchasingTab';
 import type { InvoiceDetail, InvoiceRow, Meta, OrderDetail, OrderListRow, Warning } from './types';
-import { useModAction } from './useModAction';
+import { useModAction } from '@/lib/hooks';
 
 export function InvoicesTab({ meta }: { meta: Meta }) {
   const { t } = useTranslation('resources');
@@ -205,7 +205,7 @@ function NewInvoiceModal({ meta, onClose, onCreated }: { meta: Meta; onClose: ()
       }
     >
       <div className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label={t('inv.po')}>
             <Select value={poId} onChange={(e) => setPoId(e.target.value)} placeholder={t('inv.pickPo')} options={(orders.data ?? []).filter((o) => o.status !== 'cancelled').map((o) => ({ value: o.id, label: `${o.no} · ${o.supplier}` }))} />
           </Field>

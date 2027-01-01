@@ -11,7 +11,7 @@ import { useProject } from '@/project/ProjectContext';
 import { DateInput, Gantt, Legend, type Scale } from './Gantt';
 import { LineModal } from './LineModal';
 import type { BaselineRow, Overview, Pkg, Row, ScheduleView, Segment } from './types';
-import { useModAction } from './useModAction';
+import { useModAction } from '@/lib/hooks';
 
 type Tab = 'gantt' | 'delayed' | 'unscheduled' | 'deps' | 'baselines';
 

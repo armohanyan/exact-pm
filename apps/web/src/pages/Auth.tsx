@@ -9,7 +9,7 @@ import { Button, Field, Input } from '@/components/ui';
 function Shell({ title, children }: { title: string; children: ReactNode }) {
   const { i18n } = useTranslation();
   return (
-    <div className="grid min-h-full lg:grid-cols-2">
+    <div className="grid grid-cols-1 min-h-full lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-600 p-12 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="flex items-center gap-3">
           <img src="/favicon.svg" className="size-10" alt="" />

@@ -53,7 +53,7 @@ const hy = {
     date: 'Ամսաթիվ', start: 'Սկիզբ', finish: 'Ավարտ', status: 'Կարգավիճակ', owner: 'Պատասխանատու', due: 'Վերջնաժամկետ', note: 'Նշում',
     description: 'Նկարագրություն', amount: 'Գումար', currency: 'Արժույթ', price: 'Գին', type: 'Տեսակ', package: 'Աշխատանքային փաթեթ',
     building: 'Շենք', floor: 'Հարկ', yes: 'Այո', no: 'Ոչ', none: '—', hiddenPrice: 'Գինը թաքցված է', saved: 'Պահպանված է',
-    error: 'Սխալ', forbidden: 'Հասանելիություն չունեք', notFound: 'Չի գտնվել', language: 'Լեզու', notifications: 'Ծանուցումներ',
+    error: 'Սխալ', forbidden: 'Հասանելիություն չունեք', notFound: 'Չի գտնվել', language: 'Լեզու', notifications: 'Ծանուցումներ', logoutAll: 'Դուրս գալ բոլոր սարքերից', openMenu: 'Բացել մենյուն', account: 'Հաշիվ',
     noNotifications: 'Նոր ծանուցումներ չկան', markAllRead: 'Նշել բոլորը կարդացված', viewAs: 'Դերեր', overdue: 'Ժամկետանց', month: 'Ամիս', period: 'Ժամանակահատված',
     days: 'օր', select: 'Ընտրել…', comment: 'Մեկնաբանություն', from: 'Սկսած', to: 'Մինչև', projects: 'Նախագծեր',
   },
@@ -62,7 +62,7 @@ const hy = {
     noAccount: 'Հաշիվ չունե՞ք', haveAccount: 'Արդեն ունե՞ք հաշիվ', invalid: 'Սխալ էլ. հասցե կամ գաղտնաբառ', demo: 'Դեմո մուտքեր (գաղտնաբառ՝ Demo1234!)',
     registerTitle: 'Ստեղծել կազմակերպություն', inviteTitle: 'Հրավեր նախագծին', acceptInvite: 'Միանալ նախագծին',
   },
-  errors: { plan_upgrade_required: 'Պահանջվում է ավելի բարձր փաթեթ', validation: 'Ստուգեք լրացված դաշտերը', forbidden: 'Գործողությունը թույլատրված չէ', generic: 'Ինչ-որ բան սխալ գնաց' },
+  errors: { wrong_current_password: 'Ընթացիկ գաղտնաբառը սխալ է', bad_origin: 'Հարցումը մերժվեց անվտանգության նկատառումով', cannot_demote_self: 'Չեք կարող հանել Ձեր ադմինի իրավունքը', file_type_not_allowed: 'Ֆայլի այս տեսակը թույլատրված չէ', plan_upgrade_required: 'Պահանջվում է ավելի բարձր փաթեթ', validation: 'Ստուգեք լրացված դաշտերը', forbidden: 'Գործողությունը թույլատրված չէ', generic: 'Ինչ-որ բան սխալ գնաց' },
 };
 
 type Dict = typeof hy;
@@ -103,7 +103,7 @@ const ru: DeepStr<Dict> = {
     start: 'Начало', finish: 'Окончание', status: 'Статус', owner: 'Ответственный', due: 'Срок', note: 'Примечание', description: 'Описание',
     amount: 'Сумма', currency: 'Валюта', price: 'Цена', type: 'Тип', package: 'Рабочий пакет', building: 'Здание', floor: 'Этаж', yes: 'Да',
     no: 'Нет', none: '—', hiddenPrice: 'Цена скрыта', saved: 'Сохранено', error: 'Ошибка', forbidden: 'Нет доступа', notFound: 'Не найдено',
-    language: 'Язык', notifications: 'Уведомления', noNotifications: 'Новых уведомлений нет', markAllRead: 'Отметить все прочитанными',
+    language: 'Язык', notifications: 'Уведомления', logoutAll: 'Выйти на всех устройствах', openMenu: 'Открыть меню', account: 'Аккаунт', noNotifications: 'Новых уведомлений нет', markAllRead: 'Отметить все прочитанными',
     viewAs: 'Роли', overdue: 'Просрочено', month: 'Месяц', period: 'Период', days: 'дн.', select: 'Выбрать…', comment: 'Комментарий', from: 'С', to: 'По', projects: 'Проекты',
   },
   auth: {
@@ -111,7 +111,7 @@ const ru: DeepStr<Dict> = {
     noAccount: 'Нет аккаунта?', haveAccount: 'Уже есть аккаунт?', invalid: 'Неверная почта или пароль', demo: 'Демо-входы (пароль: Demo1234!)',
     registerTitle: 'Создать организацию', inviteTitle: 'Приглашение в проект', acceptInvite: 'Присоединиться к проекту',
   },
-  errors: { plan_upgrade_required: 'Требуется более высокий пакет', validation: 'Проверьте заполненные поля', forbidden: 'Действие не разрешено', generic: 'Что-то пошло не так' },
+  errors: { wrong_current_password: 'Неверный текущий пароль', bad_origin: 'Запрос отклонён из соображений безопасности', cannot_demote_self: 'Нельзя снять с себя права администратора', file_type_not_allowed: 'Этот тип файла не разрешён', plan_upgrade_required: 'Требуется более высокий пакет', validation: 'Проверьте заполненные поля', forbidden: 'Действие не разрешено', generic: 'Что-то пошло не так' },
 };
 
 const en: DeepStr<Dict> = {
@@ -148,7 +148,7 @@ const en: DeepStr<Dict> = {
     loading: 'Loading…', empty: 'No data', total: 'Total', name: 'Name', code: 'Code', unit: 'Unit', qty: 'Qty', date: 'Date', start: 'Start',
     finish: 'Finish', status: 'Status', owner: 'Owner', due: 'Due', note: 'Note', description: 'Description', amount: 'Amount',
     currency: 'Currency', price: 'Price', type: 'Type', package: 'Work package', building: 'Building', floor: 'Floor', yes: 'Yes', no: 'No',
-    none: '—', hiddenPrice: 'Price hidden', saved: 'Saved', error: 'Error', forbidden: 'No access', notFound: 'Not found', language: 'Language',
+    none: '—', hiddenPrice: 'Price hidden', saved: 'Saved', error: 'Error', forbidden: 'No access', notFound: 'Not found', language: 'Language', logoutAll: 'Sign out on all devices', openMenu: 'Open menu', account: 'Account',
     notifications: 'Notifications', noNotifications: 'No new notifications', markAllRead: 'Mark all read', viewAs: 'Roles', overdue: 'Overdue',
     month: 'Month', period: 'Period', days: 'days', select: 'Select…', comment: 'Comment', from: 'From', to: 'To', projects: 'Projects',
   },
@@ -157,7 +157,7 @@ const en: DeepStr<Dict> = {
     noAccount: 'No account yet?', haveAccount: 'Already have an account?', invalid: 'Wrong email or password', demo: 'Demo logins (password: Demo1234!)',
     registerTitle: 'Create your organization', inviteTitle: 'Project invitation', acceptInvite: 'Join the project',
   },
-  errors: { plan_upgrade_required: 'A higher tier is required', validation: 'Please check the fields', forbidden: 'Action not allowed', generic: 'Something went wrong' },
+  errors: { wrong_current_password: 'The current password is wrong', bad_origin: 'Request rejected for security reasons', cannot_demote_self: 'You cannot remove your own admin rights', file_type_not_allowed: 'This file type is not allowed', plan_upgrade_required: 'A higher tier is required', validation: 'Please check the fields', forbidden: 'Action not allowed', generic: 'Something went wrong' },
 };
 
 export const common = { hy, ru, en };

@@ -26,7 +26,7 @@ function General() {
   const edit = p.can('settings', 'edit');
   return (
     <Card>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label={t('common:common.code')}>
           <Input value={f.code ?? ''} disabled={!edit} onChange={(e) => setF({ ...f, code: e.target.value })} />
         </Field>
@@ -86,7 +86,7 @@ function FinanceSettings() {
   const days = t('fin.days', { returnObjects: true }) as string[];
   return (
     <Card>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {num('materialFactor', '0.01')}
         {num('overheadPct')}
         {num('profitPct')}
@@ -142,6 +142,7 @@ function Buildings() {
   return (
     <Card>
       <p className="mb-3 text-sm text-slate-500">{t('structure.hint')}</p>
+      <div className="tbl-wrap">
       <table className="tbl">
         <thead>
           <tr>
@@ -158,6 +159,7 @@ function Buildings() {
           ))}
         </tbody>
       </table>
+      </div>
       {p.can('scope', 'edit') && (
         <div className="mt-4 flex flex-wrap items-end gap-2">
           <Field label={t('common:common.code')}>
@@ -215,7 +217,7 @@ function Parties() {
         </table>
       </div>
       {p.can('settings', 'edit') && (
-        <div className="mt-4 grid gap-2 sm:grid-cols-4 sm:items-end">
+        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-4 sm:items-end">
           <Field label={t('common:common.name')}>
             <Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
           </Field>
@@ -294,7 +296,7 @@ function MemberModal({ member, onClose, parties }: { member: Partial<Member> | n
         </Button>
       }
     >
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Field label={t('members.user')}>
           <Select value={f.userId ?? ''} disabled={!!member?.user} onChange={(e) => setF({ ...f, userId: e.target.value })} placeholder={t('common:common.select')} options={userOptions} />
         </Field>
@@ -314,7 +316,7 @@ function MemberModal({ member, onClose, parties }: { member: Partial<Member> | n
         </Field>
       </div>
       <p className="mt-4 text-xs text-slate-500">{t('members.hint')}</p>
-      <div className="mt-2 grid gap-4 sm:grid-cols-2">
+      <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <div className="mb-1 text-xs font-medium text-slate-600">{t('members.roles')}</div>
           <div className="grid grid-cols-1 gap-1.5">

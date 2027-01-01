@@ -49,6 +49,8 @@ export const users = pgTable(
     locale: text('locale').notNull().default('hy'),
     isOrgAdmin: boolean('is_org_admin').notNull().default(false),
     primaryProjectId: uuid('primary_project_id'), // the "առաջնային նախագիծ" on the Dashboard (Վ-17)
+    /** Bumped on password or admin-rights change: every session token issued before that stops working. */
+    tokenVersion: integer('token_version').notNull().default(0),
     createdAt: createdAt(),
   },
   (t) => [uniqueIndex('users_email_uq').on(sql`lower(${t.email})`)],

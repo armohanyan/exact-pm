@@ -184,7 +184,7 @@ function Inner() {
           </div>
         </Card>
       ) : (
-        <div className="grid gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
           {(['todo', 'in_progress', 'done'] as const).map((col) => {
             const items = q.data!.items.filter((x) => x.status === col);
             return (
@@ -285,7 +285,7 @@ export function TaskModal({ task, onClose }: { task: Partial<Task>; onClose: () 
         <Field label={t('common.description')}>
           <Textarea value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('common.type')}>
             <Select value={f.group} onChange={(e) => setF({ ...f, group: e.target.value as 'site' | 'office' })} options={(['site', 'office'] as const).map((g) => ({ value: g, label: t(`tasks.groupsLong.${g}`) }))} />
           </Field>

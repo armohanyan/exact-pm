@@ -39,7 +39,7 @@ export function TemplatesPage() {
         return (
           <section key={k} className="mb-6">
             <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">{t(`kinds.${k}`)}</h2>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {list.map((tpl) => (
                 <Card
                   key={tpl.id}
@@ -109,7 +109,7 @@ function EditModal({ tpl, onClose }: { tpl: Partial<Template>; onClose: () => vo
       }
     >
       <div className="space-y-3">
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label={t('common.type')}>
             <Select value={kind} onChange={(e) => setKind(e.target.value as Template['kind'])} options={KINDS.map((k) => ({ value: k, label: t(`kinds.${k}`) }))} />
           </Field>

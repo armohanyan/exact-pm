@@ -14,13 +14,27 @@
     "test": "npm run test -w @exact/shared && npm run test -w @exact/api",
     "db:push": "npm run db:push -w @exact/api",
     "db:generate": "npm run db:generate -w @exact/api",
-    "seed": "npm run seed -w @exact/api"
+    "seed": "npm run seed -w @exact/api",
+    "audit": "npm audit --omit=dev",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check": "npm run typecheck && npm run lint && npm test"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "concurrently": "^9.2.0",
-    "typescript": "^5.9.3"
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0"
   },
   "engines": {
     "node": ">=22"
+  },
+  "overrides": {
+    "glob@>=9.2.0 <15.0.14": "^15.0.21",
+    "unzipper": "^0.12.5",
+    "uuid": "^11.1.1"
   }
 }

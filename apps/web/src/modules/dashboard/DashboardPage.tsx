@@ -34,7 +34,7 @@ function Headline({ ind, currency, actuals, plannedFinish }: { ind: ProjectIndic
   const schedText = days > 0 ? t('late', { n: days }) : days < 0 ? t('ahead', { n: -days }) : t('onTime');
   const cv = ind.costVariance;
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <div className={cx('rounded-2xl p-5 ring-1 ring-inset', trafficClass[ind.scheduleTraffic])}>
         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide opacity-80">
           <CalendarClock className="size-4" /> {t('scheduleQ')}
@@ -99,7 +99,7 @@ function Dashboard() {
 
       <Headline ind={ind} currency={cur} actuals={d.actualsAllowed} plannedFinish={d.project.plannedFinish} />
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat
           label={t('actualPct')}
           value={d.actualsAllowed ? fmtPct(ind.actualPct) : '—'}
@@ -118,7 +118,7 @@ function Dashboard() {
         <Stat label="SPI · CPI" value={d.actualsAllowed ? `${ind.spi.toFixed(2)} · ${ind.cpi.toFixed(2)}` : '—'} sub={`${t('pv')} ${fmtMoney(ind.pv, cur, { compact: true })} · ${t('ev')} ${fmtMoney(ind.ev, cur, { compact: true })}`} icon={<TrendingUp className="size-4" />} />
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card title={t('pending')} className="xl:col-span-1" bodyClassName="p-0">
           {d.pending.length === 0 ? (
             <Empty icon={<CheckCircle2 className="size-6 text-emerald-400" />}>{t('noPending')}</Empty>
@@ -141,9 +141,9 @@ function Dashboard() {
         </Card>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card title={t('cash')} className="xl:col-span-2">
-          <div className="mb-3 grid gap-3 sm:grid-cols-2">
+          <div className="mb-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {(['current', 'next'] as const).map((k) => {
               const r = d.cash[k];
               return (
@@ -198,7 +198,7 @@ function Dashboard() {
         </Card>
       </div>
 
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card title={t('lateWorks')} bodyClassName="p-0" className="xl:col-span-1">
           {d.late.length === 0 ? (
             <Empty>{t('noLate')}</Empty>

@@ -7,7 +7,7 @@ import { api } from '@/lib/api';
 import { useApi } from '@/lib/hooks';
 import { fmtDate } from '@/lib/format';
 import { useProject } from '@/project/ProjectContext';
-import { useModAction } from './useModAction';
+import { useModAction } from '@/lib/hooks';
 
 export const WEATHER_ICON: Record<string, ReactNode> = {
   sunny: <Sun className="size-4 text-amber-500" />,
@@ -195,7 +195,7 @@ export function DayEditor({ date, meta, onClose }: { date: string; meta: LogMeta
               ))}
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-[140px_1fr]">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-[140px_1fr]">
             <Field label={t('temperature')}>
               <Input type="number" inputMode="numeric" disabled={ro} value={temperature} onChange={(e) => setTemperature(e.target.value)} />
             </Field>

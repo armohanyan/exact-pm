@@ -82,7 +82,7 @@ export function Gantt({ view, scale, onOpenLine, onSegDates, onPkgDates, onApply
     return out;
   }, [view.rows, pkgById]);
 
-  const left = 'sticky left-0 z-10 w-[176px] shrink-0 border-r border-slate-200 bg-white md:w-[560px]';
+  const left = 'sticky left-0 z-10 w-[176px] shrink-0 border-r border-slate-200 bg-white lg:w-[560px]';
   const dataX = x(view.dataDate);
   const DataLine = () => <div className="pointer-events-none absolute inset-y-0 w-px bg-rose-500/70" style={{ left: dataX }} />;
 
@@ -94,9 +94,9 @@ export function Gantt({ view, scale, onOpenLine, onSegDates, onPkgDates, onApply
         <div className="sticky top-0 z-20 flex border-b border-slate-200 bg-slate-100/95 backdrop-blur">
           <div className={cx(left, 'z-30 flex items-end bg-slate-100 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500')}>
             <span className="flex-1">{t('col.work')}</span>
-            <span className="hidden w-[118px] md:block">{t('col.start')}</span>
-            <span className="hidden w-[118px] md:block">{t('col.finish')}</span>
-            <span className="hidden w-[44px] text-right md:block">%</span>
+            <span className="hidden w-[118px] lg:block">{t('col.start')}</span>
+            <span className="hidden w-[118px] lg:block">{t('col.finish')}</span>
+            <span className="hidden w-[44px] text-right lg:block">%</span>
           </div>
           <div className="relative" style={{ width, height: scale === 'week' ? 44 : 34 }}>
             {months.map((mk) => (
@@ -115,7 +115,7 @@ export function Gantt({ view, scale, onOpenLine, onSegDates, onPkgDates, onApply
           </div>
         </div>
 
-        {groups.map(({ pkg, rows }) => {
+        {groups.map(({ pkg, rows }, gi) => {
           const showBuilding = pkg.buildingName !== lastBuilding;
           lastBuilding = pkg.buildingName;
           const starts = rows.map((r) => r.plannedStart).filter(Boolean) as string[];
@@ -123,7 +123,7 @@ export function Gantt({ view, scale, onOpenLine, onSegDates, onPkgDates, onApply
           const sumStart = starts.sort()[0];
           const sumEnd = ends.sort().at(-1);
           return (
-            <Fragment key={pkg.id}>
+            <Fragment key={`${pkg.id}-${gi}`}>
               {showBuilding && (
                 <div className="flex border-b border-slate-200 bg-slate-200/60">
                   <div className={cx(left, 'bg-slate-200 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-600')}>{pkg.buildingName}</div>
@@ -142,13 +142,13 @@ export function Gantt({ view, scale, onOpenLine, onSegDates, onPkgDates, onApply
                       </div>
                       {pkg.partyName && <div className="truncate text-[11px] text-slate-400">{pkg.partyName}</div>}
                     </div>
-                    <div className="hidden w-[118px] md:block">
+                    <div className="hidden w-[118px] lg:block">
                       <DateInput value={pkg.plannedStart} disabled={!pkg.canEdit} onCommit={(v) => onPkgDates(pkg, { plannedStart: v })} />
                     </div>
-                    <div className="hidden w-[118px] md:block">
+                    <div className="hidden w-[118px] lg:block">
                       <DateInput value={pkg.plannedFinish} disabled={!pkg.canEdit} onCommit={(v) => onPkgDates(pkg, { plannedFinish: v })} />
                     </div>
-                    <div className="hidden w-[44px] justify-end md:flex">
+                    <div className="hidden w-[44px] justify-end lg:flex">
                       {pkg.canEdit && pkg.plannedStart && pkg.plannedFinish && (
                         <button onClick={() => onApplyPkg(pkg)} title={t('pkg.apply')} className="rounded p-1 text-slate-500 hover:bg-white hover:text-brand-600">
                           <ArrowDownToLine className="size-4" />
@@ -193,17 +193,17 @@ function LineRow({ r, left, width, x, ppd, dataDate, onOpen, onSegDates, DataLin
             <div className="flex flex-wrap items-center gap-1 text-[11px] text-slate-400">
               {r.segments.length > 1 && <span>{t('partsN', { count: r.segments.length })}</span>}
               {r.note && <span className="truncate italic">· {r.note}</span>}
-              <span className="md:hidden">{r.plannedStart ? `${fmtDate(r.plannedStart).slice(0, 5)}–${fmtDate(r.plannedFinish)}` : t('noDates')}</span>
+              <span className="lg:hidden">{r.plannedStart ? `${fmtDate(r.plannedStart).slice(0, 5)}–${fmtDate(r.plannedFinish)}` : t('noDates')}</span>
               {r.slipDays != null && r.slipDays !== 0 && <Badge tone={r.slipDays > 0 ? 'red' : 'green'} className="!px-1 !py-0 text-[10px]">{r.slipDays > 0 ? t('slipLate', { count: r.slipDays }) : t('slipEarly', { count: -r.slipDays })}</Badge>}
             </div>
           </button>
-          <div className="hidden w-[118px] md:block">
+          <div className="hidden w-[118px] lg:block">
             {single ? <DateInput value={single.start} disabled={!r.canEdit} onCommit={(v) => onSegDates(single, { start: v })} className={single.inherited ? 'italic text-slate-400' : ''} /> : <span className="text-xs tabular-nums">{fmtDate(r.plannedStart)}</span>}
           </div>
-          <div className="hidden w-[118px] md:block">
+          <div className="hidden w-[118px] lg:block">
             {single ? <DateInput value={single.finish} min={single.start} disabled={!r.canEdit} onCommit={(v) => onSegDates(single, { finish: v })} /> : <span className="text-xs tabular-nums">{fmtDate(r.plannedFinish)}</span>}
           </div>
-          <div className="hidden w-[44px] text-right text-xs tabular-nums md:block">{Math.round(r.donePct * 100)}%</div>
+          <div className="hidden w-[44px] text-right text-xs tabular-nums lg:block">{Math.round(r.donePct * 100)}%</div>
         </div>
       </div>
       <div className="relative" style={{ width, height: 38 }}>

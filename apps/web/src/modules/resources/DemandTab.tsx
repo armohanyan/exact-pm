@@ -112,7 +112,7 @@ function HoursView({ d, kind }: { d: Demand; kind: 'labor' | 'machine' }) {
   const src = kind === 'labor' ? d.labor : d.machine;
   const data = d.months.map((mk) => ({ month: fmtMonth(mk), hours: Math.round(src.byMonth[mk] ?? 0), workers: kind === 'labor' ? d.labor.workers[mk] ?? 0 : 0 }));
   return (
-    <div className="grid gap-3 lg:grid-cols-[3fr_2fr]">
+    <div className="grid grid-cols-1 gap-3 lg:grid-cols-[3fr_2fr]">
       <Card title={`${kind === 'labor' ? t('demand.manHours') : t('demand.machineHours')} · ${t('demand.perMonth')}`}>
         <div className="h-72">
           <ResponsiveContainer width="100%" height="100%">
@@ -218,7 +218,7 @@ function LinesView({ d }: { d: Demand }) {
                     <tr>
                       <td />
                       <td colSpan={8} className="bg-slate-50">
-                        <div className="grid gap-3 md:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                           <table className="tbl">
                             <thead>
                               <tr>

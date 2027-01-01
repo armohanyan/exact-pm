@@ -45,7 +45,7 @@ interface Program {
 function RollupStats({ r, currency }: { r: Rollup; currency: string }) {
   const { t } = useTranslation('dashboard');
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       <Stat label={t('budget')} value={fmtMoney(r.bac, currency, { compact: true })} sub={`${t('eac')}: ${fmtMoney(r.eac, currency, { compact: true })}`} traffic={r.costTraffic} />
       <Stat
         label={t('progress')}
@@ -169,7 +169,7 @@ function NewProjectModal({ open, onClose, programs }: { open: boolean; onClose: 
         </>
       }
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label={t('common.code')}>
           <Input value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} />
         </Field>
@@ -294,7 +294,7 @@ export function HomePage() {
           <RollupStats r={data.totals} currency={currency} />
           {new Set(data.projects.map((p) => p.project.currency)).size > 1 && <p className="mt-2 text-xs text-amber-600">{t('mixedCurrency')}</p>}
           {data.programs.length > 0 && (
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
               {data.programs.map((pg) => (
                 <Link key={pg.program.id} to={`/programs/${pg.program.id}`}>
                   <Card className="h-full transition hover:ring-brand-300">
@@ -347,7 +347,7 @@ export function HomePage() {
         </Card>
       )}
       {!tier3 && (projects.data?.length ?? 0) > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {projects.data?.map((p) => (
             <Link key={p.id} to={`/p/${p.id}`}>
               <Card className="hover:ring-brand-300">
@@ -385,7 +385,7 @@ export function ProgramPage() {
         subtitle={d.program.description ?? t('computedNote')}
       />
       <RollupStats r={d} currency={currency} />
-      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-3">
         <Card title={t('curve')} className="xl:col-span-2">
           <SCurve data={d.curve} currency={currency} />
         </Card>

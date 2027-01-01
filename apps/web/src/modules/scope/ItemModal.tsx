@@ -91,7 +91,7 @@ export function ItemModal({ data, item, onClose, defaultPackageId }: { data: Sco
           <Lock className="mt-0.5 size-4 shrink-0" /> {t('item.approvedLocked')}
         </div>
       )}
-      <div className="grid gap-3 sm:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
         <Field label={t('item.package')} className="sm:col-span-6">
           <Select value={f.packageId} onChange={(e) => set('packageId', e.target.value)} options={pkgOptions} />
         </Field>

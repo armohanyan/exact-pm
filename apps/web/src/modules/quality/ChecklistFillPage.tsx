@@ -250,7 +250,7 @@ function FailPanel({ r, safety, checklistId, busy, onCancel, onSave }: { r: Resp
       <Field label={t('common.note')}>
         <Textarea rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
       </Field>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Field label={t('common.owner')}>
           <MemberSelect value={ownerId} onChange={setOwnerId} />
         </Field>

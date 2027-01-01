@@ -81,7 +81,15 @@ $env:DATABASE_URL="postgres://exact:exact@localhost:5432/exact_pm"; npm run seed
 ## Tests & checks
 
 ```powershell
+npm run check     # typecheck + lint + tests
+```
+
+```powershell
 npm run typecheck
+```
+
+```powershell
+npm run lint
 ```
 
 ```powershell
@@ -98,7 +106,16 @@ docker build -t exact-pm .
 docker run -p 4000:4000 -e DATABASE_URL=postgres://… -e JWT_SECRET=<long-random> -v exactpm-data:/data exact-pm
 ```
 
-One container serves the API and the built web app on port 4000; uploads are stored in `/data`.
+One container serves the API and the built web app on port 4000 (running as a non-root user); uploads are stored in `/data`.
+
+**Server redeploy** (pull from git → database backup → rebuild → restart → health check):
+
+```bash
+/srv/exact-pm/deploy/redeploy.sh            # or: redeploy.sh <branch>
+```
+
+Backups go to `/srv/exact-pm-backups` (newest 14 kept). Behind a reverse proxy over HTTPS set `COOKIE_SECURE=true`,
+`WEB_ORIGIN=https://your.domain`, `APP_BIND=127.0.0.1` and `TRUST_PROXY=true` in `deploy/.env`.
 The landing page is static — host `apps/landing/` on any static host (e.g. GitHub Pages).
 
 ## Known limits of v1

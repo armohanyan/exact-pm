@@ -143,7 +143,7 @@ function BySource({ d }: { d: CashflowData }) {
   if (!list.length) return null;
   return (
     <Card title={t('cashflow.bySource')}>
-      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((s) => (
           <div key={`${s.direction}${s.source}`} className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-sm">
             <span>
@@ -260,7 +260,7 @@ function EntryModal({ entry, onClose }: { entry: CashEntry | null; onClose: () =
         </>
       }
     >
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label={t('common.date')}>
           <Input type="date" value={f.date} onChange={(e) => set('date', e.target.value)} />
         </Field>

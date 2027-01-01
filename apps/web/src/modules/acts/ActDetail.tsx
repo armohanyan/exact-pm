@@ -227,7 +227,7 @@ function ActDetail() {
           <h2 className="mt-1 text-base font-bold tracking-wide">{t('form.heading', { no: v.act.no })}</h2>
           <div className="text-sm">{t('form.period', { p: fmtMonth(v.act.period) })}</div>
         </header>
-        <div className="mb-3 grid gap-1 text-xs sm:grid-cols-2">
+        <div className="mb-3 grid grid-cols-1 gap-1 text-xs sm:grid-cols-2">
           <div>
             <span className="text-slate-500">{t('form.contractor')}:</span> {v.party?.name ?? '—'}
           </div>

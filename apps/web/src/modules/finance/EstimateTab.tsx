@@ -101,7 +101,7 @@ export function EstimateTab() {
         <Stat label={t('estimate.unpriced')} value={e.unpriced} traffic={e.unpriced ? 'red' : 'green'} sub={e.unpriced ? t('estimate.unpricedHint') : undefined} icon={e.unpriced ? <AlertTriangle className="size-4 text-rose-500" /> : undefined} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card
           className="lg:col-span-2"
           title={t('estimate.byPackage')}
@@ -415,7 +415,7 @@ function DiffView({ d }: { d: Diff }) {
     );
   return (
     <div className="mt-4 rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200">
-      <div className="grid gap-2 text-sm sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-2 text-sm sm:grid-cols-3">
         <div>
           <div className="text-xs text-slate-500">{d.a.label === 'current' ? t('estimate.current') : d.a.label}</div>
           <Money value={d.a.totals.contractTotal} currency={cur} className="font-semibold" />

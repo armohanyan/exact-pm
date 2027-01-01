@@ -70,7 +70,7 @@ export function PackagesModal({ data, onClose }: { data: ScopeData; onClose: () 
         </Button>
       </div>
       {newBuilding && (
-        <div className="mt-3 grid gap-2 rounded-lg bg-slate-50 p-3 sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-1 gap-2 rounded-lg bg-slate-50 p-3 sm:grid-cols-4">
           <Field label={t('pkg.code')}>
             <Input value={newBuilding.code} onChange={(e) => setNewBuilding({ ...newBuilding, code: e.target.value })} />
           </Field>
@@ -85,7 +85,7 @@ export function PackagesModal({ data, onClose }: { data: ScopeData; onClose: () 
         </div>
       )}
       {edit && (
-        <div className="mt-3 grid gap-2 rounded-lg bg-slate-50 p-3 sm:grid-cols-6">
+        <div className="mt-3 grid grid-cols-1 gap-2 rounded-lg bg-slate-50 p-3 sm:grid-cols-6">
           <Field label={t('pkg.code')} className="sm:col-span-1">
             <Input value={edit.code ?? ''} onChange={(e) => setEdit({ ...edit, code: e.target.value })} placeholder="WP-11" />
           </Field>

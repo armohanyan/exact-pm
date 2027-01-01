@@ -88,7 +88,7 @@ function Inner() {
         </div>
         <Card title={t('meetings.attendees')} actions={<StatusBadge status={m.status} />}>
           {m.attendeesInfo.length ? (
-            <ul className="grid gap-1 text-sm sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-1 text-sm sm:grid-cols-2">
               {m.attendeesInfo.map((a) => (
                 <li key={a.id}>
                   {a.name} {a.title && <span className="text-xs text-slate-400">· {a.title}</span>}
@@ -210,7 +210,7 @@ function Inner() {
               <Field hint={t('meetings.decisionHint')}>
                 <Textarea rows={2} value={d.text} onChange={(e) => setD({ ...d, text: e.target.value })} placeholder={t('meetings.decisionText')} />
               </Field>
-              <div className="grid gap-2 sm:grid-cols-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
                 <MemberSelect className="sm:col-span-2" value={d.ownerId} onChange={(v) => setD({ ...d, ownerId: v })} placeholder={t('common.owner')} />
                 <Input type="date" value={d.dueDate} onChange={(e) => setD({ ...d, dueDate: e.target.value })} />
                 <Select value={d.group} onChange={(e) => setD({ ...d, group: e.target.value })} options={(['site', 'office'] as const).map((g) => ({ value: g, label: t(`tasks.groups.${g}`) }))} />
@@ -226,7 +226,7 @@ function Inner() {
 
         <div className="hidden pt-8 print:block">
           <div className="mb-4 text-sm font-semibold">{t('meetings.signatures')}</div>
-          <div className="grid grid-cols-2 gap-8 text-sm">
+          <div className="grid grid-cols-1 gap-6 text-sm sm:grid-cols-2 sm:gap-8">
             {m.attendeesInfo.map((a) => (
               <div key={a.id} className="border-b border-slate-400 pb-1">
                 {a.name}

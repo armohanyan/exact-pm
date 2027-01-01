@@ -89,8 +89,8 @@ export function RisksPage() {
         }
       />
 
-      <div className="mb-4 grid gap-4 lg:grid-cols-[1fr_22rem]">
-        <div className="grid content-start gap-3 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_22rem]">
+        <div className="grid grid-cols-1 content-start gap-3 sm:grid-cols-3">
           <Stat label={t('reserveMoney')} value={<Money value={reserve.money} currency={cur} compact />} sub={t('reserveHint')} />
           <Stat label={t('reserveDays')} value={`${fmtNum(reserve.days, 0)} ${t('common:common.days')}`} sub={t('reserveHint')} />
           <Stat label={t('active')} value={reserve.count} sub={t('activeHint')} />
@@ -301,7 +301,7 @@ function RiskModal({ risk, onClose }: { risk: Risk | null; onClose: () => void }
         </>
       }
     >
-      <div className="grid gap-3 sm:grid-cols-6">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
         <Field label={t('titleField')} className="sm:col-span-4"><Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field>
         <Field label={t('category')} className="sm:col-span-2">
           <Select value={f.category} onChange={(e) => setF({ ...f, category: e.target.value })} placeholder="—" options={cats.map((c) => ({ value: c, label: t(`categories.${c}`) }))} />

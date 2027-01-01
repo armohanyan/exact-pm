@@ -6,7 +6,7 @@ import { and, asc, desc, eq, inArray, isNull, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { round2, unitCost, type UnitRateInput } from '@exact/shared';
 import { db } from '../db/client';
-import { boqItems, contracts, fxRates, materials, projectParties, unitRateMaterials, unitRates, workPackages } from '../db/schema';
+import { type boqItems, contracts, fxRates, materials, projectParties, unitRateMaterials, unitRates, workPackages } from '../db/schema';
 import type { ProjectCtx } from './access';
 import { settingsOf } from './projectData';
 

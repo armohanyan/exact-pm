@@ -104,7 +104,7 @@ function Inner() {
           </button>
         ))}
       </div>
-      <div className="mb-4 grid gap-2 sm:grid-cols-3">
+      <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
         <Select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
@@ -227,7 +227,7 @@ function IssueModal({ issue, onClose }: { issue: Issue; onClose: () => void }) {
     >
       <div className="space-y-4 text-sm">
         {issue.severity === 'critical' && issue.status !== 'closed' && <div className="rounded-lg bg-rose-600 p-3 font-semibold text-white">⛔ {t('issues.stopWork')}</div>}
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Info label={t('common.status')}>
             <StatusBadge status={issue.status} />
           </Info>
@@ -251,7 +251,7 @@ function IssueModal({ issue, onClose }: { issue: Issue; onClose: () => void }) {
         </div>
         {issue.description && <p className="whitespace-pre-wrap text-slate-700">{issue.description}</p>}
         {(issue.cause || issue.prevention) && (
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {issue.cause && <Info label={t('issues.cause')}>{issue.cause}</Info>}
             {issue.prevention && <Info label={t('issues.prevention')}>{issue.prevention}</Info>}
           </div>
@@ -374,7 +374,7 @@ function NewIssueModal({ onClose }: { onClose: () => void }) {
         <Field label={t('common.description')}>
           <Textarea value={f.description} onChange={set('description')} />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label={t('common.package')} className="col-span-2">
             <Select value={f.packageId} onChange={set('packageId')} placeholder="—" options={packages.map((x) => ({ value: x.id, label: `${x.code} ${x.name}` }))} />
           </Field>
