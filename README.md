@@ -115,7 +115,7 @@ One container serves the API and the built web app on port 4000 (running as a no
 ```
 
 Backups go to `/srv/exact-pm-backups` (newest 14 kept). Behind a reverse proxy over HTTPS set `COOKIE_SECURE=true`,
-`WEB_ORIGIN=https://your.domain`, `APP_BIND=127.0.0.1` and `TRUST_PROXY=true` in `deploy/.env`.
+`WEB_ORIGIN=https://your.domain`, `APP_BIND=127.0.0.1` and `TRUST_PROXY=1` (one proxy hop; `true` would let clients fake their IP via X-Forwarded-For) in `deploy/.env`.
 The landing page is static — host `apps/landing/` on any static host (e.g. GitHub Pages).
 
 ## Known limits of v1

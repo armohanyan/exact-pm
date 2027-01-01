@@ -78,7 +78,7 @@ Scope (BOQ qty) → Finance (qty × frozen unit price → estimate, markups) →
 |---|---|
 | Sessions | JWT in an httpOnly, SameSite=Lax cookie (Secure on HTTPS). The token carries only the user id and a `tokenVersion`; name, org and admin rights are re-read from the database on every request. A password change, a password reset by an admin, removed admin rights or "sign out everywhere" bump `tokenVersion` and end every older session. |
 | Passwords | argon2; 8–200 characters; changing your own needs the current one. Login does the same work for an unknown email and a wrong password (no account enumeration). |
-| Abuse | Global rate limit per user/IP (600/min), stricter on login/register/invite (20/min) and profile changes. Behind nginx set `TRUST_PROXY` so limits see the real client IP — only when the app port is not public. |
+| Abuse | Global rate limit per user/IP (600/min), stricter on login/register/invite (20/min) and profile changes. Behind nginx set `TRUST_PROXY=1` (exactly one hop) so limits see the real client IP — only when the app port is not public. |
 | CSRF | SameSite cookie + the API refuses POST/PUT/PATCH/DELETE whose `Origin` is not the app's own origin or in `WEB_ORIGIN`. |
 | Headers | `@fastify/helmet`: strict CSP (`script-src 'self'`, no inline scripts, `frame-ancestors 'none'`), nosniff, referrer policy, HSTS on HTTPS. |
 | Input | Every body/query is validated with zod; uploads are type-checked by content (PDF/PNG/JPEG/GIF/WebP signatures), renamed to random ids, and only images/PDF are shown inline (everything else downloads). |

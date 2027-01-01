@@ -31,6 +31,8 @@ services:
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
       WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost}
       COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      # Behind nginx with the app port bound to 127.0.0.1: 1 = trust exactly one proxy hop (real client IP for rate limits).
+      TRUST_PROXY: ${TRUST_PROXY:-false}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     ports:
       - '${APP_BIND:-127.0.0.1}:${APP_PORT:-4100}:4000'
